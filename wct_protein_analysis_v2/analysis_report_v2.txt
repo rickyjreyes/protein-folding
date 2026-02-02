@@ -1,0 +1,46 @@
+======================================================================
+PROTEIN TOPOLOGY ANALYSIS - WCT FRAMEWORK (v2 - FIXED)
+======================================================================
+
+DATA QUALITY
+----------------------------------------
+Total structures: 74
+Valid: 68 (91.9%)
+Invalid: 6
+  - max_curvature: 6
+
+SUMMARY STATISTICS (valid structures)
+----------------------------------------
+Mean curvature κ: 0.360067 ± 0.199200 Å⁻¹
+Mass proxy (κ²L): 58.43 ± 47.35
+Arc/residue: 4.27 ± 1.02 Å
+
+DISCRETE SPECTRUM ANALYSIS
+----------------------------------------
+GMM optimal K (by BIC): 5
+KDE detected peaks: 1
+
+Evidence FOR discrete spectrum:
+  ✓ BIC selects K=5 components
+Evidence AGAINST:
+  ✗ KDE shows only 1 peak(s)
+  ✗ GMM K=5 ≠ KDE peaks=1 (inconsistent)
+
+>>> DOES NOT support discrete spectrum
+
+KOIDE RELATION ANALYSIS
+----------------------------------------
+Status: INVALID
+Reason: Data does not naturally cluster into 3 groups (optimal K=5)
+
+>>> Cannot test Koide - data does not naturally form 3 clusters
+
+WCT INTERPRETATION
+----------------------------------------
+Current data does NOT strongly support discrete eigenstates.
+This may indicate:
+  - Sample size too small
+  - Synthetic data lacks realistic topology distribution
+  - Real proteins needed for meaningful test
+
+======================================================================

@@ -1,0 +1,51 @@
+======================================================================
+PROTEIN TOPOLOGY ANALYSIS - WAVE CONFINEMENT THEORY FRAMEWORK
+======================================================================
+
+SUMMARY STATISTICS
+----------------------------------------
+Total structures analyzed: 74
+Mean curvature (κ): 0.404663 ± 0.275020 Å⁻¹
+Peaks detected in κ distribution: 1
+
+TOPOLOGICAL CLUSTER ANALYSIS
+----------------------------------------
+Cluster 1: 3 structures
+  Mean κ: 1.414161
+  Mean Gauss: 1.9393
+  Mean Writhe: 0.6068
+Cluster 2: 8 structures
+  Mean κ: 0.397825
+  Mean Gauss: 3.5250
+  Mean Writhe: 4.0475
+Cluster 3: 33 structures
+  Mean κ: 0.482441
+  Mean Gauss: 0.1798
+  Mean Writhe: 0.2524
+Cluster 4: 29 structures
+  Mean κ: 0.200551
+  Mean Gauss: -0.4935
+  Mean Writhe: -0.4361
+Cluster 5: 1 structures
+  Mean κ: 0.783428
+  Mean Gauss: -12.0543
+  Mean Writhe: -12.3319
+
+KOIDE RELATION ANALYSIS
+----------------------------------------
+Q = (κ₁ + κ₂ + κ₃) / (√κ₁ + √κ₂ + √κ₃)²
+Computed Q: 0.360509
+Target Q (Koide): 0.666667
+Deviation: 0.306157
+Cluster centroids: [0.2144298841188602, 0.42327612448867225, 0.8796027158113128]
+
+WCT INTERPRETATION
+----------------------------------------
+If discrete curvature clusters exist, this supports the WCT
+hypothesis that stable configurations correspond to
+curvature-locked eigenstates, analogous to lepton masses.
+
+△ Fewer than 3 peaks - larger dataset may be needed
+△ Koide deviation = 0.3062 (moderate)
+
+======================================================================
