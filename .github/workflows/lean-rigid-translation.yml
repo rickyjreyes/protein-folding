@@ -1,0 +1,54 @@
+name: Protein translation Lean verification
+
+on:
+  push:
+    paths:
+      - 'lean/**'
+      - 'tests/test_rigid_translation_gradient.py'
+      - 'wct_topology_flow.py'
+      - '.github/workflows/lean-rigid-translation.yml'
+  pull_request:
+    paths:
+      - 'lean/**'
+      - 'tests/test_rigid_translation_gradient.py'
+      - 'wct_topology_flow.py'
+      - '.github/workflows/lean-rigid-translation.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  formal:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject placeholders and unreviewed axioms
+        run: |
+          if grep -REn '(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' lean/ProteinProofs; then
+            echo "Found unproved placeholder or local axiom"; exit 1
+          fi
+      - name: Install elan
+        run: |
+          curl --proto '=https' --tlsv1.2 -fLsS --retry 5 --retry-all-errors \
+            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache and compile
+        working-directory: lean
+        run: |
+          lake update
+          lake exe cache get
+          lake build
+          lake env lean ProteinProofs/RigidTranslationNullDerivative.lean
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU test dependency
+        run: python -m pip install numpy
+      - name: Execute source-level finite-difference regression
+        run: python -m unittest discover -s tests -p 'test_rigid_translation_gradient.py' -v
