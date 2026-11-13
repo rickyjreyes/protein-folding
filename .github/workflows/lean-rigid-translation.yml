@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - 'lean/**'
+      - 'tests/test_flow_transport_dihedral_contracts.py'
+      - 'wct_pdb_transport.py'
       - 'tests/test_rigid_translation_gradient.py'
       - 'tests/test_dimensional_locking_embedding.py'
       - 'wct_topology_flow.py'
@@ -12,6 +14,8 @@ on:
   pull_request:
     paths:
       - 'lean/**'
+      - 'tests/test_flow_transport_dihedral_contracts.py'
+      - 'wct_pdb_transport.py'
       - 'tests/test_rigid_translation_gradient.py'
       - 'tests/test_dimensional_locking_embedding.py'
       - 'wct_topology_flow.py'
@@ -38,14 +42,41 @@ jobs:
             https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
           sh /tmp/elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch Mathlib cache and compile
+      - name: Fetch Mathlib cache and compile (pinned lake-manifest.json)
         working-directory: lean
         run: |
-          lake update
           lake exe cache get
           lake build
-          lake env lean ProteinProofs/RigidTranslationNullDerivative.lean
-          lake env lean ProteinProofs/DimensionalTransportCounterexample.lean
+      - name: Axiom audit
+        working-directory: lean
+        run: |
+          cat > /tmp/axioms.lean <<'LEAN'
+          import ProteinProofs
+          #print axioms ProteinProofs.RigidTranslationNullDerivative.centeredBulkDifference_zero
+          #print axioms ProteinProofs.TopologyFlowStationarity.evolveN_eq_self
+          #print axioms ProteinProofs.TopologyFlowStationarity.vertexDifference_pos
+          #print axioms ProteinProofs.DimensionalTransportCounterexample.turningScore_embedding
+          #print axioms ProteinProofs.TurningClosureFixtures.square_closes_in_dim_three_and_four
+          #print axioms ProteinProofs.TurningClosureFixtures.source_tolerance_asymmetry_dimensional
+          #print axioms ProteinProofs.TurningClosureFixtures.unsigned_sum_does_not_determine_rotation
+          #print axioms ProteinProofs.DihedralSymmetry.dihedralXY_orth
+          #print axioms ProteinProofs.DihedralSymmetry.dihedralAngle_reflection
+          #print axioms ProteinProofs.DihedralSymmetry.approach_plus
+          #print axioms ProteinProofs.DihedralSymmetry.approach_minus
+          #print axioms ProteinProofs.DihedralSymmetry.uChain_window_passes_but_open
+          LEAN
+          lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
+          python3 - <<'PY'
+          import re
+          text = open('/tmp/axioms.out').read()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          blocks = re.findall(r"depends on axioms: \[([^\]]*)\]", text, re.S)
+          assert len(blocks) == 12, f'parsed {len(blocks)} axiom reports'
+          bad = [a for b in blocks for a in (x.strip() for x in b.split(',')) if a and a not in allowed]
+          if bad or 'sorryAx' in text:
+              raise SystemExit(f'Unexpected axioms: {bad}')
+          print('12 declarations audited: standard axioms only')
+          PY
   regression:
     runs-on: ubuntu-latest
     steps:
