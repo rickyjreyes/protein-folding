@@ -92,9 +92,9 @@ def main():
         print(f"  Survival fraction: {surv / TRIALS:.4f}\n")
 
     print("Interpretation:")
-    print("- Finite survival in 3D → transport closure allowed")
-    print("- Vanishing survival in ≥4D → dimensional locking")
-    print("- If 4D survives comparably → WCT falsified\n")
+    print("- The statistic is an unsigned turning-angle proxy, not frame holonomy")
+    print("- A 3D closure witness embeds in 4D with unchanged score")
+    print("- Survival rates alone neither establish dimensional locking nor refute WCT\n")
 
 if __name__ == "__main__":
     main()
