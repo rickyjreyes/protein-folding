@@ -77,6 +77,17 @@ def dihedral_angles(x):
 
     return cp.arctan2(y_val, x_val)
 
+def dihedral_transport_closes_symmetric(x):
+    """Opt-in symmetric circle-distance test of the open-chain angle sum.
+
+    Only the threshold geometry is repaired; summed pseudo-dihedrals
+    do not become true closed-loop frame holonomy. The legacy one-sided
+    function remains unchanged for historical result reproduction.
+    """
+    phi = cp.sum(dihedral_angles(x))
+    r = cp.mod(phi, TWO_PI)
+    return cp.minimum(r, TWO_PI - r) < TOL
+
 def dihedral_transport_closes(x):
     """
     One-sided numerical near-2π test of summed principal-branch
