@@ -5,6 +5,8 @@ on:
     paths:
       - 'lean/**'
       - 'tests/test_flow_transport_dihedral_contracts.py'
+      - 'tests/test_optional_proxy_corrections.py'
+      - 'wct_topology_gradient_reference.py'
       - 'wct_pdb_transport.py'
       - 'tests/test_rigid_translation_gradient.py'
       - 'tests/test_dimensional_locking_embedding.py'
@@ -15,6 +17,8 @@ on:
     paths:
       - 'lean/**'
       - 'tests/test_flow_transport_dihedral_contracts.py'
+      - 'tests/test_optional_proxy_corrections.py'
+      - 'wct_topology_gradient_reference.py'
       - 'wct_pdb_transport.py'
       - 'tests/test_rigid_translation_gradient.py'
       - 'tests/test_dimensional_locking_embedding.py'
