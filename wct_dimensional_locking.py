@@ -46,8 +46,8 @@ def relax(x, steps=STEPS):
 
 def transport_angle(x):
     """
-    Measures accumulated rotation of tangent frames.
-    Works in any dimension.
+    Sums unsigned angles between successive regularized tangent vectors.
+    This is NOT ordered frame holonomy or a dimension-selection theorem.
     """
     dx = cp.roll(x, -1, 0) - x
     t = dx / (cp.linalg.norm(dx, axis=1, keepdims=True) + 1e-8)
