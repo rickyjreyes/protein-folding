@@ -51,7 +51,9 @@ def random_chain(N):
 def dihedral_angles(x):
     """
     Compute discrete CA-based dihedral angles.
-    Proxy for backbone φ/ψ transport.
+    An open-chain Cα pseudo-dihedral proxy, not physical frame holonomy.
+    Adjacent coincident/collinear bonds are geometric degeneracies; 1e-8
+    regularization selects a numerical convention there.
     """
     b1 = x[1:-2] - x[:-3]
     b2 = x[2:-1] - x[1:-2]
@@ -75,10 +77,21 @@ def dihedral_angles(x):
 
     return cp.arctan2(y_val, x_val)
 
+def dihedral_transport_closes_symmetric(x):
+    """Opt-in symmetric circle-distance test of the open-chain angle sum.
+
+    Only the threshold geometry is repaired; summed pseudo-dihedrals
+    do not become true closed-loop frame holonomy. The legacy one-sided
+    function remains unchanged for historical result reproduction.
+    """
+    phi = cp.sum(dihedral_angles(x))
+    r = cp.mod(phi, TWO_PI)
+    return cp.minimum(r, TWO_PI - r) < TOL
+
 def dihedral_transport_closes(x):
     """
-    Discrete transport closure:
-    sum of dihedral rotations must quantize.
+    One-sided numerical near-2π test of summed principal-branch
+    pseudo-dihedrals. An open window passing it is not loop holonomy.
     """
     phis = dihedral_angles(x)
     total = cp.sum(phis)
@@ -139,10 +152,10 @@ def main():
     print(f"Random max segments   : {int(cp.max(random_segments))}\n")
 
     print("Interpretation:")
-    print("- Transport measured in dihedral (frame) space")
-    print("- Proteins show structured transport closure")
-    print("- Random chains rarely satisfy quantized dihedral closure")
-    print("- This is physics-only, pre-folding pruning\n")
+    print("- This sums regularized pseudo-dihedrals, not ordered frame holonomy")
+    print("- Passing the modular test on an open segment does not imply loop holonomy")
+    print("- Rate differences are exploratory, not a demonstrated selection law")
+    print("- No biological or physical selection mechanism follows from this proxy\n")
 
 if __name__ == "__main__":
     main()

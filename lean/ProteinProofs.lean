@@ -1,3 +1,6 @@
 import ProteinProofs.RigidTranslationNullDerivative
 import ProteinProofs.DimensionalTransportCounterexample
 import ProteinProofs.PDBDihedralTransport
+import ProteinProofs.TopologyFlowStationarity
+import ProteinProofs.TurningClosureFixtures
+import ProteinProofs.DihedralSymmetry

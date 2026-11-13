@@ -46,8 +46,8 @@ def relax(x, steps=STEPS):
 
 def transport_angle(x):
     """
-    Measures accumulated rotation of tangent frames.
-    Works in any dimension.
+    Sums unsigned angles between successive regularized tangent vectors.
+    This is NOT ordered frame holonomy or a dimension-selection theorem.
     """
     dx = cp.roll(x, -1, 0) - x
     t = dx / (cp.linalg.norm(dx, axis=1, keepdims=True) + 1e-8)
@@ -57,6 +57,17 @@ def transport_angle(x):
 
     angles = cp.arccos(dots)
     return cp.sum(angles)
+
+def transport_closes_symmetric(x):
+    """Opt-in circular-distance closure proxy, symmetric around 2π multiples.
+
+    Uses the same regularized unsigned turning-angle observable as
+    transport_closes; this is still NOT parallel-transport holonomy.
+    The legacy one-sided routine remains unchanged for reproducibility.
+    """
+    phi = transport_angle(x)
+    r = cp.mod(phi, TWO_PI)
+    return cp.minimum(r, TWO_PI - r) < TOL
 
 def transport_closes(x):
     phi = transport_angle(x)
@@ -92,9 +103,9 @@ def main():
         print(f"  Survival fraction: {surv / TRIALS:.4f}\n")
 
     print("Interpretation:")
-    print("- Finite survival in 3D → transport closure allowed")
-    print("- Vanishing survival in ≥4D → dimensional locking")
-    print("- If 4D survives comparably → WCT falsified\n")
+    print("- The statistic is an unsigned turning-angle proxy, not frame holonomy")
+    print("- A 3D closure witness embeds in 4D with unchanged score")
+    print("- Survival rates alone neither establish dimensional locking nor refute WCT\n")
 
 if __name__ == "__main__":
     main()
