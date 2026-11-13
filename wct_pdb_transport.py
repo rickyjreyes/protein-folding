@@ -141,10 +141,10 @@ def main():
     print(f"Random max segments   : {int(cp.max(random_segments))}\n")
 
     print("Interpretation:")
-    print("- Transport measured in dihedral (frame) space")
-    print("- Proteins show structured transport closure")
-    print("- Random chains rarely satisfy quantized dihedral closure")
-    print("- This is physics-only, pre-folding pruning\n")
+    print("- This sums regularized pseudo-dihedrals, not ordered frame holonomy")
+    print("- Passing the modular test on an open segment does not imply loop holonomy")
+    print("- Rate differences are exploratory, not a demonstrated selection law")
+    print("- No biological or physical selection mechanism follows from this proxy\n")
 
 if __name__ == "__main__":
     main()
