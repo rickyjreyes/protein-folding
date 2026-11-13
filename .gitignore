@@ -1,2 +1,5 @@
 # Local-only verification and temporary Python launcher
 .local-verification/
+__pycache__/
+*.py[cod]
+.pytest_cache/
