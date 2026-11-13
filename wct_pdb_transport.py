@@ -51,7 +51,9 @@ def random_chain(N):
 def dihedral_angles(x):
     """
     Compute discrete CA-based dihedral angles.
-    Proxy for backbone φ/ψ transport.
+    An open-chain Cα pseudo-dihedral proxy, not physical frame holonomy.
+    Adjacent coincident/collinear bonds are geometric degeneracies; 1e-8
+    regularization selects a numerical convention there.
     """
     b1 = x[1:-2] - x[:-3]
     b2 = x[2:-1] - x[1:-2]
@@ -77,8 +79,8 @@ def dihedral_angles(x):
 
 def dihedral_transport_closes(x):
     """
-    Discrete transport closure:
-    sum of dihedral rotations must quantize.
+    One-sided numerical near-2π test of summed principal-branch
+    pseudo-dihedrals. An open window passing it is not loop holonomy.
     """
     phis = dihedral_angles(x)
     total = cp.sum(phis)
