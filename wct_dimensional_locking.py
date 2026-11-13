@@ -58,6 +58,17 @@ def transport_angle(x):
     angles = cp.arccos(dots)
     return cp.sum(angles)
 
+def transport_closes_symmetric(x):
+    """Opt-in circular-distance closure proxy, symmetric around 2π multiples.
+
+    Uses the same regularized unsigned turning-angle observable as
+    transport_closes; this is still NOT parallel-transport holonomy.
+    The legacy one-sided routine remains unchanged for reproducibility.
+    """
+    phi = transport_angle(x)
+    r = cp.mod(phi, TWO_PI)
+    return cp.minimum(r, TWO_PI - r) < TOL
+
 def transport_closes(x):
     phi = transport_angle(x)
     return cp.abs(cp.mod(phi, TWO_PI)) < TOL
