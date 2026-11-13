@@ -69,3 +69,29 @@ selection theorem or a demonstrated protein selection mechanism.
 **The initial reported Lean build/tests predate these documentation-output
 changes.** The issue's mathematical counterexamples remain unchanged;
 run source regressions on the final PR head before acceptance.
+
+
+## Opt-in source implementations, without changing audited legacy functions
+
+- `wct_topology_gradient_reference.py:vertexwise_fd_gradient` computes
+  one-sided-coordinate-at-a-time **centred finite differences** of the
+  *same* `total_energy`. It is a CPU/GPU-compatible O(N) diagnostic
+  reference, not a proven-convergent derivative/integrator. The legacy
+  `energy_gradient` and `evolve` remain unchanged, so the original
+  stationarity counterexample is reproducible. Lean's existing
+  `vertexDifference_pos` matches a concrete single-vertex witness,
+  but no Lean theorem has yet certified every line of this new loop.
+- `transport_closes_symmetric` and
+  `dihedral_transport_closes_symmetric` compute
+  `min(mod(phi,2*pi), 2*pi-mod(phi,2*pi)) < TOL` as explicit
+  *alternative proxy criteria*. The historical one-sided criteria
+  remain available and retain their formally documented asymmetry.
+- `tests/test_optional_proxy_corrections.py` adds synthetic CPU
+  differential checks for these opt-in alternatives and negative
+  controls for the legacy source behaviour.
+
+**These added source/test changes are NOT included in the earlier
+reported 7,222-job build or 21-test record. Run the full source
+regressions and pinned Lean build on the final PR head before accepting
+#14/#17/#20.** Neither opt-in routine proves genuine holonomy,
+topology-preserving flow, or a physical dimensional selection law.
