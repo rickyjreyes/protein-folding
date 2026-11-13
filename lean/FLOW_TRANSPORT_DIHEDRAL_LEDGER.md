@@ -54,3 +54,18 @@ Status: **PROVED**, **REFUTED** (kernel-checked counterexample), **CONDITIONAL**
   `|b2|/(|b2| + 1e-8)` relative to the unit-vector formula. The proxy therefore differs from the
   textbook dihedral by an `O(1e-8)` bias. This is documented and not formalized as a bound.
 * No statement here is a physical selection law for proteins.
+
+
+## Scientific-output correction (after PR #22 initial verification)
+
+The source-level implementation remains unchanged in its computations,
+so the existing exact Lean proofs retain the same target functions.
+However, the explanatory docstrings and printed conclusions in
+`wct_dimensional_locking.py` and `wct_pdb_transport.py` now explicitly
+state that their statistics are **unsigned turning-angle and open-chain
+pseudo-dihedral proxies**, not true frame holonomy, a dimensional
+selection theorem or a demonstrated protein selection mechanism.
+
+**The initial reported Lean build/tests predate these documentation-output
+changes.** The issue's mathematical counterexamples remain unchanged;
+run source regressions on the final PR head before acceptance.
