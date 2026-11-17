@@ -35,8 +35,12 @@ if [[ "$mode" != --python-only ]]; then
       exit 1
     fi
   done
-  lean --version
-  lake --version
+  # Resolve tool versions from the project-pinned lean/lean-toolchain.
+  (
+    cd lean
+    lean --version
+    lake --version
+  )
   if grep -REn '(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' lean/ProteinProofs; then
     echo "BLOCKED: unreviewed Lean axiom/placeholder" >&2; exit 1
   fi
