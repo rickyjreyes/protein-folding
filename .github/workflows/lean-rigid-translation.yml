@@ -13,6 +13,7 @@ on:
       - 'wct_topology_flow.py'
       - 'wct_dimensional_locking.py'
       - '.github/workflows/lean-rigid-translation.yml'
+      - 'scripts/verify_local.sh'
   pull_request:
     paths:
       - 'lean/**'
@@ -25,6 +26,7 @@ on:
       - 'wct_topology_flow.py'
       - 'wct_dimensional_locking.py'
       - '.github/workflows/lean-rigid-translation.yml'
+      - 'scripts/verify_local.sh'
   workflow_dispatch:
 
 permissions:
@@ -32,63 +34,52 @@ permissions:
 
 jobs:
   formal:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, bld]
     steps:
       - uses: actions/checkout@v4
-      - name: Reject placeholders and unreviewed axioms
+      - name: Build full Lean proofs and audit 12 declarations
+        shell: powershell
         run: |
-          if grep -REn '(^|[[:space:]])(sorry|admit|axiom)([[:space:]]|$)' lean/ProteinProofs; then
-            echo "Found unproved placeholder or local axiom"; exit 1
-          fi
-      - name: Install elan
-        run: |
-          curl --proto '=https' --tlsv1.2 -fLsS --retry 5 --retry-all-errors \
-            https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Fetch Mathlib cache and compile (pinned lake-manifest.json)
-        working-directory: lean
-        run: |
-          lake exe cache get
-          lake build
-      - name: Axiom audit
-        working-directory: lean
-        run: |
-          cat > /tmp/axioms.lean <<'LEAN'
-          import ProteinProofs
-          #print axioms ProteinProofs.RigidTranslationNullDerivative.centeredBulkDifference_zero
-          #print axioms ProteinProofs.TopologyFlowStationarity.evolveN_eq_self
-          #print axioms ProteinProofs.TopologyFlowStationarity.vertexDifference_pos
-          #print axioms ProteinProofs.DimensionalTransportCounterexample.turningScore_embedding
-          #print axioms ProteinProofs.TurningClosureFixtures.square_closes_in_dim_three_and_four
-          #print axioms ProteinProofs.TurningClosureFixtures.source_tolerance_asymmetry_dimensional
-          #print axioms ProteinProofs.TurningClosureFixtures.unsigned_sum_does_not_determine_rotation
-          #print axioms ProteinProofs.DihedralSymmetry.dihedralXY_orth
-          #print axioms ProteinProofs.DihedralSymmetry.dihedralAngle_reflection
-          #print axioms ProteinProofs.DihedralSymmetry.approach_plus
-          #print axioms ProteinProofs.DihedralSymmetry.approach_minus
-          #print axioms ProteinProofs.DihedralSymmetry.uChain_window_passes_but_open
-          LEAN
-          lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
-          python3 - <<'PY'
-          import re
-          text = open('/tmp/axioms.out').read()
-          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-          blocks = re.findall(r"depends on axioms: \[([^\]]*)\]", text, re.S)
-          assert len(blocks) == 12, f'parsed {len(blocks)} axiom reports'
-          bad = [a for b in blocks for a in (x.strip() for x in b.split(',')) if a and a not in allowed]
-          if bad or 'sorryAx' in text:
-              raise SystemExit(f'Unexpected axioms: {bad}')
-          print('12 declarations audited: standard axioms only')
-          PY
+          $ErrorActionPreference = 'Stop'
+          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
+          if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
+          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
+          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
+          & $bash -c 'command -v dirname && command -v git'
+          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
+          & py -3.10 --version
+          if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 unavailable for Lean axiom audit' }
+          $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
+          & $bash -c 'cd lean && lake exe cache get'
+          if ($LASTEXITCODE -ne 0) { Write-Host 'Optional Mathlib cache unavailable; local proof build remains required' }
+          & $bash scripts/verify_local.sh --lean-only
+          if ($LASTEXITCODE -ne 0) { throw 'Full Lean build or axiom audit failed' }
   regression:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, Windows, X64, bld]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Install CPU test dependency
-        run: python -m pip install numpy
-      - name: Execute source-level regressions
-        run: python -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Run 26 source-level regressions on Python 3.10
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = '3.10'
+          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
+          if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
+          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
+          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
+          & $bash -c 'command -v dirname && command -v git'
+          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
+          $venv = Join-Path $env:RUNNER_TEMP "wct-python-$version-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          & py "-$version" -m venv $venv
+          if ($LASTEXITCODE -ne 0) { throw "Failed to create Python $version virtual environment" }
+          $python = Join-Path $venv 'Scripts\python.exe'
+          if (-not (Test-Path -LiteralPath $python)) { throw "No virtualenv Python: $python" }
+          Copy-Item -LiteralPath $python -Destination (Join-Path $venv 'Scripts\python3.exe') -Force
+          & $python --version
+          & $python -m pip install numpy
+          if ($LASTEXITCODE -ne 0) { throw "Python $version dependencies failed to install" }
+          $env:PATH = "$(Join-Path $venv 'Scripts');$env:PATH"
+          & $bash scripts/verify_local.sh --python-only
+          if ($LASTEXITCODE -ne 0) { throw "Python $version regression tests failed" }
