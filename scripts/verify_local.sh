@@ -46,6 +46,7 @@ if [[ "$mode" != --python-only ]]; then
   fi
   (
     cd lean
+    mkdir -p ../.local-verification
     lake build
     cat > /tmp/protein-audit-local.lean <<'LEAN'
 import ProteinProofs
@@ -62,11 +63,11 @@ import ProteinProofs
 #print axioms ProteinProofs.DihedralSymmetry.approach_minus
 #print axioms ProteinProofs.DihedralSymmetry.uChain_window_passes_but_open
 LEAN
-    lake env lean /tmp/protein-audit-local.lean | tee /tmp/protein-axioms-local.out
+    lake env lean /tmp/protein-audit-local.lean | tee ../.local-verification/protein-axioms-local.out
     python3 - <<'PY'
 import re
 from pathlib import Path
-output = Path('/tmp/protein-axioms-local.out').read_text(encoding='utf-8')
+output = Path('../.local-verification/protein-axioms-local.out').read_text(encoding='utf-8')
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
 blocks = re.findall(r"depends on axioms: \[([^\]]*)\]", output, re.S)
 bad = [a for b in blocks for a in (x.strip() for x in b.split(',')) if a and a not in allowed]
