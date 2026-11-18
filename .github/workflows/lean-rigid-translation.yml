@@ -41,8 +41,13 @@ jobs:
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $bash = Join-Path $env:ProgramFiles 'Git\usr\bin\bash.exe'
+          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
           if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
+          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
+          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
+          & $bash -c 'command -v dirname && command -v git'
+          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
           & py -3.10 --version
           if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 unavailable for Lean axiom audit' }
           $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
@@ -59,8 +64,13 @@ jobs:
         run: |
           $ErrorActionPreference = 'Stop'
           $version = '3.10'
-          $bash = Join-Path $env:ProgramFiles 'Git\usr\bin\bash.exe'
+          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
           if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
+          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
+          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
+          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
+          & $bash -c 'command -v dirname && command -v git'
+          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
           $venv = Join-Path $env:RUNNER_TEMP "wct-python-$version-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
           & py "-$version" -m venv $venv
           if ($LASTEXITCODE -ne 0) { throw "Failed to create Python $version virtual environment" }
