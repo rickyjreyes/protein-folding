@@ -106,7 +106,20 @@ existed. **There are no holdout or prospective tests in this repository.**
 | Status | No sign of protein specificity |
 | Limitation | Random chains here are unseeded; numbers come from one CPU run |
 
+## V10. Held-out B-factor test
+
+| | |
+|---|---|
+| Data | 593 protein families, chosen by rule, separate from 149 development families |
+| Registered first | Yes, with one correction: [protocol](../PROTEIN_PREDICTIVE_VALIDATION_PROTOCOL.md) |
+| Result | WCT ρ = 0.119; Gaussian network 0.576. Acceptance criterion not met |
+| Verdict | A weak real signal, no use beyond conventional models |
+
+Details: [PROTEIN_STATISTICAL_SIGNIFICANCE.md](../PROTEIN_STATISTICAL_SIGNIFICANCE.md).
+
 ## What a real test would need
+
+V10 is the first test built to this list.
 
 1. A measured target, for example crystallographic B-factors, NMR order parameters or normal-mode
    frequencies, chosen before any calculation.

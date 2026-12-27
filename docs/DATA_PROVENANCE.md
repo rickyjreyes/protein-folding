@@ -67,3 +67,11 @@ scripts are left unchanged.
 
 `data/manuscript_reference.json` is a transcription of the numbers printed in Tables 2–5 of the
 manuscript, used only for comparison.
+
+## Benchmark data (`data/benchmark/`)
+
+Cα coordinates, B-factors and sequences taken from the wwPDB snapshot of 1 January 2026 (CC0), and
+melting temperatures from [doi:10.5281/zenodo.24504578](https://doi.org/10.5281/zenodo.24504578)
+(CC BY 4.0; measurements from the Meltome Atlas, Jarzab et al. 2020). The melting-temperature file
+keeps one protein per homology cluster and adds the matched structure. Selection rules are in the
+[protocol](../PROTEIN_PREDICTIVE_VALIDATION_PROTOCOL.md); checksums are in the receipt files.

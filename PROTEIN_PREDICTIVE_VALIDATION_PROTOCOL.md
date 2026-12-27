@@ -133,4 +133,13 @@ the network worse. The ridge weights come from the development split.
 
 ## Changes after registration
 
-None at registration. Any later change is listed here with its reason.
+The text above is unchanged since registration. The frozen code and thresholds were not changed.
+
+1. **Correction to the opening statement.** It says no test-split structure had been downloaded.
+   That is wrong for 40 of the 800. They had been fetched as matches to melting-temperature proteins
+   (S6). Their B-factors were read only by the filter that rejects files with few distinct values, and
+   were not compared with any prediction. 27 of the 40 passed the filters. Leaving those 27 out
+   changes no decision: H2 has p = 0.0019 instead of 0.0018. The list is in
+   `data/benchmark/early_downloads.json`.
+2. **Added after the results were seen:** `scripts/benchmark/posthoc.py`. Its output is exploratory
+   and is labelled so wherever it is quoted.

@@ -22,6 +22,7 @@ protein folding**, and it contains no prospective or held-out biological test.
 | Does the spectrum carry sequence-order information? | Not shown. No result survives correction for ten tests (smallest p = 0.016) | Unresolved |
 | Does the spectrum determine the fold or the knot type? | No. Different folds, knotted and unknotted, share one spectrum exactly | Falsified, by construction |
 | Does curvature energy rise with knot complexity? | No. The highest-energy curve in the original set is an unknot | Falsified |
+| Does the operator predict a measured protein property? | Weakly. On 593 held-out families it correlates with B-factors at ρ = 0.12; a standard elastic network reaches 0.58, and WCT adds nothing to it | Registered test, acceptance criterion not met |
 | Do proteins show a discrete spectrum or a Koide relation? | The 74-curve study used synthetic curves and does not support either | Not supported |
 
 [docs/RESULTS_INVENTORY.md](docs/RESULTS_INVENTORY.md) classifies every claim and
@@ -101,6 +102,18 @@ unknotted.
 
 Full tables: [results/tables.md](results/tables.md). More figures: [figures/](figures).
 
+### Does it predict anything measured?
+
+![Mean correlation with B-factors for each model](figures/benchmark_predictors.png)
+
+*Correlation of each model with crystallographic B-factors on 593 protein families not used in
+development.*
+
+- [What the operator could predict, and why it falls short](PROTEIN_PHYSICAL_OBSERVABLE_REPORT.md)
+- [Registered protocol](PROTEIN_PREDICTIVE_VALIDATION_PROTOCOL.md)
+- [Results and significance](PROTEIN_STATISTICAL_SIGNIFICANCE.md)
+- [Failures and dependencies](PROTEIN_FAILURE_AND_DEPENDENCY_INVENTORY.md)
+
 ## Install and reproduce
 
 Python 3.11 or later, CPU only, no network needed after installation.
@@ -121,6 +134,7 @@ pip install -r requirements-lock.txt
 | `python scripts/reproduce.py --check` | Recomputes every number in `results/` and compares it with the committed value (relative tolerance 10⁻⁶) | about 1–2 min |
 | `python scripts/reproduce.py manuscript --check` | Only the manuscript's Tables 2–5 | seconds |
 | `python scripts/make_figures.py` | Rebuilds figures and tables from `results/` | seconds |
+| `python scripts/benchmark/analyse.py test` | Repeats the held-out test (also needs `requirements-benchmark.txt`) | about 4 min |
 | `python scripts/verify_upstream.py` | Compares the structures with the official wwPDB snapshots (needs network) | seconds |
 | `python scripts/legacy_cpu.py wct_knot_spectrum.py` | Runs a historical GPU script on a CPU | varies |
 | `bash scripts/verify_local.sh --lean-only` | Builds the Lean proofs and audits their axioms (needs [elan](https://github.com/leanprover/elan)) | minutes |
@@ -152,6 +166,7 @@ results/          machine-readable results, tables.md, table5.csv
 figures/          PNG and PDF figures
 tests/            unit, regression and recorded-finding tests
 lean/             Lean 4 proofs about the historical scripts
+PROTEIN_*.md      the held-out prediction test: derivation, protocol, results, failures
 docs/             mathematics, inventory, validation, provenance, audit
 *.pdb             the twelve structures
 *.py (root), archive/, proof/, wct_protein_analysis*/   historical research record
@@ -162,27 +177,27 @@ overturned; [docs/LEGACY_SCRIPTS.md](docs/LEGACY_SCRIPTS.md) gives the status of
 
 ## Limitations
 
-- The data set is twelve structures chosen by hand; five have published values. No sampling
-  design, no holdout, no prospective prediction.
+- The spectral results use twelve structures chosen by hand; five have published values. Only the
+  B-factor test has a sampling design and a holdout. There is no prospective prediction.
 - The operator is a coarse Cα proxy. It has no side chains, solvent, sequence, contacts or
   energies, and cannot describe folding dynamics.
-- No measured protein quantity (vibration, stability, folding rate) is compared with it.
+- It is compared with B-factors, variation between crystal structures and melting temperatures, but
+  not with vibration frequencies or folding rates.
 - k₁ depends strongly on noise, crystal copy, mesh and frame weights.
 - Knot types come from an Alexander-polynomial test with random closure. They agree with the
   three PDB entries whose own records mention a knot; the others have not been checked against a
   knot database.
-- The controls were designed after seeing the published values, so they are exploratory.
+- The controls on the twelve structures were designed after seeing the published values, so they are exploratory.
 - All checks were made within this project. Nobody independent has repeated them.
 
 ## Future work
 
-1. Compare √λ₀ with a measured quantity on a pre-registered, sequence-diverse set, against simple
-   baselines such as mean curvature and chain length.
+1. Run the frozen B-factor test on structures released after 1 January 2026.
 2. Replace k₁ with a statistic that has a usable error bar, or report it with one.
 3. Add chirality and long-range contacts if the operator is meant to distinguish folds.
 4. Check knot types against KnotProt.
 5. Continue the open [issues](https://github.com/rickyjreyes/protein-folding/issues), in
-   particular #2 (benchmark and holdout) and #12–#19 (formal proofs).
+   particular #12–#19 (formal proofs).
 
 ## Attribution, citation and licence
 
