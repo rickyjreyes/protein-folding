@@ -15,8 +15,7 @@ One row per claim made in this repository or in the protein sections of the manu
 | Falsified | Contradicted by a proof or a computation |
 | Unresolved | Not decided by the evidence here |
 
-One protein claim (F1 below) is in the class "empirically supported". It is a weak effect, and
-conventional models do far better.
+**No protein claim is currently in the class "empirically supported".**
 
 *Reproducible* means the same inputs and method give the same numbers. *Independently validated*
 means someone else, or different data, confirmed the claim. Everything marked numerically verified
@@ -38,7 +37,7 @@ is reproducible. Nothing here has been independently validated.
 | A10 | The spectrum depends on the order of residues, beyond their local bending | Unresolved: smallest p = 0.016 (1UBQ √λ₀) in ten tests, not significant after correction | `permutation_null` | Not yet |
 | A11 | The spectrum determines the fold, handedness or knot type | Falsified | MATHEMATICS §4, `isospectral_folds` | Add as a limitation |
 | A12 | The equal-frame weight 2/3 is the physically correct coupling | Conditional on the WCT postulate; weights change k₁ by up to 470× (1UBQ) | `frame_weights` | State as an assumption |
-| A13 | √λ₀ corresponds to an energy or excitation of a protein | Unresolved: the theory gives no constant to convert it. No significant link to melting temperature after controls (r = 0.056, p = 0.055) | `benchmark/test_stability.json` | The manuscript already disclaims this |
+| A13 | √λ₀ corresponds to an energy or excitation of a protein | Unresolved: never compared with a measurement | none | The manuscript already disclaims this |
 
 ## B. Topology
 
@@ -80,20 +79,6 @@ is reproducible. Nothing here has been independently validated.
 | E3 | Cα dihedrals: rotation invariance, sign change under reflection | Proved (Lean) |
 | E4 | Knot invariants, energy minimisers, self-avoidance limits, contact-map nonuniqueness, spectral-loop descent, absence of a scale-free gap (issues #12, #13, #15, #16, #18, #19) | Unresolved: not formalised |
 
-## F. Prediction of measured protein properties
-
-Registered test on 593 held-out families. Full account:
-[PROTEIN_STATISTICAL_SIGNIFICANCE.md](../PROTEIN_STATISTICAL_SIGNIFICANCE.md).
-
-| # | Claim | Class | Evidence |
-|---|---|---|---|
-| F1 | (H⁻¹)ᵢᵢ correlates with Cα B-factors within a protein | Empirically supported, weak: ρ = 0.119 (0.101 to 0.137), only at one site per residue | `benchmark/test_primary.json` |
-| F2 | It does so better than generic geometry | Unresolved: p = 0.0018 as registered, 0.07 with shared folds grouped | `test_primary.json`, `test_fold_groups.json` |
-| F3 | It does so better than elastic networks or contact number | Falsified: lower by 0.43 to 0.47 | `test_primary.json` |
-| F4 | It adds information to those models | Not supported: −0.005, p = 0.41 | `test_secondary.json` |
-| F5 | The spectrum recognises folds better than helix content and size | Falsified: AUC 0.60 against 0.88 | `test_folds.json` |
-| F6 | The WCT potential follows from an elastic chain | Conditional on motion along one frame direction; without that premise it cancels | [Derivation](../PROTEIN_PHYSICAL_OBSERVABLE_REPORT.md) |
-
 ## Suggested manuscript changes
 
 These are suggestions for the author. The published preprint has not been altered.
@@ -105,5 +90,3 @@ These are suggestions for the author. The published preprint has not been altere
 3. Note that the spectrum is blind to dihedral signs, which strengthens the caution in §13.4.
 4. Appendix C: the final `print` line loses its indentation at a page break. Point readers to
    `python scripts/reproduce.py manuscript --check`.
-5. Consider adding the held-out B-factor result. Draft text:
-   [PROTEIN_MANUSCRIPT_DISCUSSION.md](PROTEIN_MANUSCRIPT_DISCUSSION.md).
