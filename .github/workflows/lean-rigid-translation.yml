@@ -1,32 +1,7 @@
 name: Protein geometry Lean verification
 
+# Manual only. The same checks run on GitHub-hosted machines in ci.yml.
 on:
-  push:
-    paths:
-      - 'lean/**'
-      - 'tests/test_flow_transport_dihedral_contracts.py'
-      - 'tests/test_optional_proxy_corrections.py'
-      - 'wct_topology_gradient_reference.py'
-      - 'wct_pdb_transport.py'
-      - 'tests/test_rigid_translation_gradient.py'
-      - 'tests/test_dimensional_locking_embedding.py'
-      - 'wct_topology_flow.py'
-      - 'wct_dimensional_locking.py'
-      - '.github/workflows/lean-rigid-translation.yml'
-      - 'scripts/verify_local.sh'
-  pull_request:
-    paths:
-      - 'lean/**'
-      - 'tests/test_flow_transport_dihedral_contracts.py'
-      - 'tests/test_optional_proxy_corrections.py'
-      - 'wct_topology_gradient_reference.py'
-      - 'wct_pdb_transport.py'
-      - 'tests/test_rigid_translation_gradient.py'
-      - 'tests/test_dimensional_locking_embedding.py'
-      - 'wct_topology_flow.py'
-      - 'wct_dimensional_locking.py'
-      - '.github/workflows/lean-rigid-translation.yml'
-      - 'scripts/verify_local.sh'
   workflow_dispatch:
 
 permissions:
@@ -59,7 +34,7 @@ jobs:
     runs-on: [self-hosted, Windows, X64, bld]
     steps:
       - uses: actions/checkout@v4
-      - name: Run 26 source-level regressions on Python 3.10
+      - name: Run the regression tests on Python 3.10
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
@@ -78,7 +53,7 @@ jobs:
           if (-not (Test-Path -LiteralPath $python)) { throw "No virtualenv Python: $python" }
           Copy-Item -LiteralPath $python -Destination (Join-Path $venv 'Scripts\python3.exe') -Force
           & $python --version
-          & $python -m pip install numpy
+          & $python -m pip install -r requirements.txt
           if ($LASTEXITCODE -ne 0) { throw "Python $version dependencies failed to install" }
           $env:PATH = "$(Join-Path $venv 'Scripts');$env:PATH"
           & $bash scripts/verify_local.sh --python-only

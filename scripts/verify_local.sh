@@ -77,4 +77,4 @@ print(f'{len(blocks)} declarations audited: standard axioms only')
 PY
   )
 fi
-echo "PASS: local requested regression and proof commands, no hosted CI used."
+echo "PASS: requested regression and proof commands."

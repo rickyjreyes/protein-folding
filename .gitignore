@@ -3,3 +3,7 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
+
+# Output of scripts/legacy_cpu.py and virtual environments
+.legacy-output/
+.venv/

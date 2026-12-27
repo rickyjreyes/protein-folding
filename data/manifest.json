@@ -1,0 +1,374 @@
+{
+  "description": "Committed wwPDB coordinate files. Bytes are frozen by SHA-256.",
+  "source": "Worldwide Protein Data Bank (wwPDB), legacy PDB format",
+  "source_url_template": "https://files.rcsb.org/download/{ID}.pdb",
+  "official_snapshot_template": "https://pdbsnapshots.s3.us-west-2.amazonaws.com/{date}/pub/pdb/data/structures/divided/pdb/{mid}/pdb{id}.ent.gz",
+  "upstream_verification": {
+    "checked": "2026-12-27",
+    "snapshots": [
+      "20250101",
+      "20260101"
+    ],
+    "result": "all 12 files byte-identical to both official annual snapshots",
+    "command": "python scripts/verify_upstream.py"
+  },
+  "first_committed": "2026-02-02 (commit 5987113); original retrieval date not recorded",
+  "licence": "CC0 1.0 Universal (wwPDB archive policy); cite the primary publications",
+  "structures": {
+    "1CRN": {
+      "file": "1CRN.pdb",
+      "sha256": "42199a30a0701864a2a5cc76cd7f35cc544cd0e65fbcf63e03c166543249b811",
+      "git_blob_sha1": "dae09458322295f49f68462ff684503d28757a77",
+      "bytes": 49491,
+      "header_title": "WATER STRUCTURE OF A HYDROPHOBIC PROTEIN AT ATOMIC RESOLUTION. PENTAGON RINGS OF WATER MOLECULES IN CRYSTALS OF CRAMBIN",
+      "molecules": [
+        "CRAMBIN"
+      ],
+      "organism": [
+        "CRAMBE HISPANICA SUBSP. ABYSSINICA"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.5,
+      "deposited": "30-APR-81",
+      "latest_revision": "30-OCT-24",
+      "primary_citation_doi": "10.1073/pnas.81.19.6014",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 46,
+      "chain_a_contiguous_segments": [
+        46
+      ],
+      "used_in_manuscript": true
+    },
+    "1J85": {
+      "file": "1J85.pdb",
+      "sha256": "26de220a9c6f9fc0f90b4e5750004c45d3a1198f585476ff4090d75056b9d25b",
+      "git_blob_sha1": "37b7bb2c8c38bc299d82367e99d96cfa8e6f9a91",
+      "bytes": 141750,
+      "header_title": "STRUCTURE OF YIBK FROM HAEMOPHILUS INFLUENZAE (HI0766), A TRUNCATED SEQUENCE HOMOLOG OF TRNA (GUANOSINE-2'-O-) METHYLTRANSFERASE (SPOU)",
+      "molecules": [
+        "YIBK"
+      ],
+      "organism": [
+        "HAEMOPHILUS INFLUENZAE RD"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.0,
+      "deposited": "20-MAY-01",
+      "latest_revision": "07-FEB-24",
+      "primary_citation_doi": "10.1002/prot.10323",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 156,
+      "chain_a_contiguous_segments": [
+        156
+      ],
+      "used_in_manuscript": true
+    },
+    "1UBQ": {
+      "file": "1UBQ.pdb",
+      "sha256": "d4a6812d8951cf6594e6a0763f089e35f5a80b62acb3c117b2c5565228a7b161",
+      "git_blob_sha1": "ac5211c1ac3e8e123b1bd0dc0b86b7830d54032d",
+      "bytes": 78570,
+      "header_title": "STRUCTURE OF UBIQUITIN REFINED AT 1.8 ANGSTROMS RESOLUTION",
+      "molecules": [
+        "UBIQUITIN"
+      ],
+      "organism": [
+        "HOMO SAPIENS"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.8,
+      "deposited": "02-JAN-87",
+      "latest_revision": "14-FEB-24",
+      "primary_citation_doi": "10.1016/0022-2836(87)90679-6",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 76,
+      "chain_a_contiguous_segments": [
+        76
+      ],
+      "used_in_manuscript": true
+    },
+    "1XD3": {
+      "file": "1XD3.pdb",
+      "sha256": "f0893e0530773ccd9ba3dbfb53ea7de84349186b20e8b98d37b4768cdfc9a065",
+      "git_blob_sha1": "ff6c4d4b4359ecaec0b760db147fe5eba5f13c1d",
+      "bytes": 568377,
+      "header_title": "CRYSTAL STRUCTURE OF UCHL3-UBVME COMPLEX",
+      "molecules": [
+        "UBIQUITIN CARBOXYL-TERMINAL ESTERASE L3",
+        "UBC PROTEIN"
+      ],
+      "organism": [
+        "HOMO SAPIENS"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.45,
+      "deposited": "03-SEP-04",
+      "latest_revision": "15-NOV-23",
+      "primary_citation_doi": "10.1074/jbc.m410770200",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 229,
+      "chain_a_contiguous_segments": [
+        229
+      ],
+      "used_in_manuscript": true
+    },
+    "1Z3H": {
+      "file": "1Z3H.pdb",
+      "sha256": "caa0acab094e1e4bb6a878ace236ba308e85d397dfc8fb50dc6854aed64e291f",
+      "git_blob_sha1": "395bc332fa9ed34a4788a43351a76ea37662c7ad",
+      "bytes": 1267164,
+      "header_title": "THE EXPORTIN CSE1 IN ITS CARGO-FREE, CYTOPLASMIC STATE",
+      "molecules": [
+        "IMPORTIN ALPHA RE-EXPORTER"
+      ],
+      "organism": [
+        "SACCHAROMYCES CEREVISIAE"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 3.1,
+      "deposited": "12-MAR-05",
+      "latest_revision": "13-MAR-24",
+      "primary_citation_doi": "10.1016/j.molcel.2005.03.021",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 925,
+      "chain_a_contiguous_segments": [
+        528,
+        329,
+        68
+      ],
+      "used_in_manuscript": true
+    },
+    "2EFV": {
+      "file": "2EFV.pdb",
+      "sha256": "26973bf31598c07ecb9096e8dbe46a15fae4a95f238e030ac434c15b75006df5",
+      "git_blob_sha1": "529887c4d12ecc9684869658da57cb7e0ec35e97",
+      "bytes": 90396,
+      "header_title": "CRYSTAL STRUCTURE OF A HYPOTHETICAL PROTEIN(MJ0366) FROM METHANOCALDOCOCCUS JANNASCHII",
+      "molecules": [
+        "HYPOTHETICAL PROTEIN MJ0366"
+      ],
+      "organism": [
+        "METHANOCALDOCOCCUS JANNASCHII DSM 2661"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.9,
+      "deposited": "26-FEB-07",
+      "latest_revision": "13-MAR-24",
+      "primary_citation_doi": "10.1016/j.bbrc.2016.11.052",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 82,
+      "chain_a_contiguous_segments": [
+        82
+      ],
+      "used_in_manuscript": false
+    },
+    "2GUF": {
+      "file": "2GUF.pdb",
+      "sha256": "bbce7ee0ebbc4c21256e0c42a5cdb3f782e5d49beb2418b27803221b79ad0f3d",
+      "git_blob_sha1": "5a0794f79d09695c52a982963cad2e8474dff724",
+      "bytes": 487620,
+      "header_title": "IN MESO CRYSTAL STRUCTURE OF THE COBALAMIN TRANSPORTER, BTUB",
+      "molecules": [
+        "VITAMIN B12 TRANSPORTER BTUB"
+      ],
+      "organism": [
+        "ESCHERICHIA COLI"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.95,
+      "deposited": "29-APR-06",
+      "latest_revision": "14-FEB-24",
+      "primary_citation_doi": "10.1016/j.jmb.2006.09.022",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 551,
+      "chain_a_contiguous_segments": [
+        56,
+        114,
+        368,
+        13
+      ],
+      "used_in_manuscript": false
+    },
+    "2PTL": {
+      "file": "2PTL.pdb",
+      "sha256": "f56503afc7c574490c59a62eecc3fd0ebf722139ffa7590066bde29124ca6278",
+      "git_blob_sha1": "16f01dde8fb8d0f0481994455586d166ef6c8bef",
+      "bytes": 2014146,
+      "header_title": "THREE-DIMENSIONAL SOLUTION STRUCTURE OF AN IMMUNOGLOBULIN LIGHT CHAIN- BINDING DOMAIN OF PROTEIN L. COMPARISON WITH THE IGG-BINDING DOMAINS OF PROTEIN G",
+      "molecules": [
+        "PROTEIN L"
+      ],
+      "organism": [
+        "FINEGOLDIA MAGNA"
+      ],
+      "method": "SOLUTION NMR",
+      "resolution_angstrom": null,
+      "deposited": "12-AUG-94",
+      "latest_revision": "01-MAY-24",
+      "primary_citation_doi": "10.1021/bi00251a008",
+      "chains": [
+        "A"
+      ],
+      "models": 21,
+      "chain_a_ca_sites": 78,
+      "chain_a_contiguous_segments": [
+        78
+      ],
+      "used_in_manuscript": false
+    },
+    "3KZK": {
+      "file": "3KZK.pdb",
+      "sha256": "d477170c458bda51e8d3c19eab0970f9542c7b68d3bed5e7848c319bf92b6c72",
+      "git_blob_sha1": "a0c5c883e309d106c29883025ff15b59fb6cc32d",
+      "bytes": 276777,
+      "header_title": "CRYSTAL STRUCTURE OF ACETYLORNITHINE TRANSCARBAMYLASE COMPLEXED WITH ACETYLCITRULLINE",
+      "molecules": [
+        "N-ACETYLORNITHINE CARBAMOYLTRANSFERASE"
+      ],
+      "organism": [
+        "XANTHOMONAS CAMPESTRIS PV. CAMPESTRIS"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.9,
+      "deposited": "08-DEC-09",
+      "latest_revision": "22-NOV-23",
+      "primary_citation_doi": "10.1074/jbc.c500005200",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 333,
+      "chain_a_contiguous_segments": [
+        299,
+        34
+      ],
+      "used_in_manuscript": false
+    },
+    "3MLG": {
+      "file": "3MLG.pdb",
+      "sha256": "2ce350bc5dee4f89c8eb75e846ce0cb85f08fe1293c94dad58d3206dced05a36",
+      "git_blob_sha1": "5d6fd1449c5b9dc03cb6d03a67aace38f048efd5",
+      "bytes": 453195,
+      "header_title": "2OUF-2X, A DESIGNED KNOTTED PROTEIN",
+      "molecules": [
+        "2X CHIMERA OF HELICOBACTER PYLORI PROTEIN HP0242"
+      ],
+      "organism": [
+        "HELICOBACTER PYLORI"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.29,
+      "deposited": "16-APR-10",
+      "latest_revision": "06-SEP-23",
+      "primary_citation_doi": "10.1073/pnas.1007602107",
+      "chains": [
+        "A",
+        "B"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 161,
+      "chain_a_contiguous_segments": [
+        80,
+        81
+      ],
+      "used_in_manuscript": false
+    },
+    "4LRV": {
+      "file": "4LRV.pdb",
+      "sha256": "5cedc9e4f5afeebf6a8df15275aeaa24af9bff40512289c125d3b6896252d95b",
+      "git_blob_sha1": "ef1c46b9b5768e17c45eb1c2209729501ceaa329",
+      "bytes": 2367144,
+      "header_title": "CRYSTAL STRUCTURE OF DNDE FROM ESCHERICHIA COLI B7A INVOLVED IN DNA PHOSPHOROTHIOATION MODIFICATION",
+      "molecules": [
+        "DNA SULFUR MODIFICATION PROTEIN DNDE"
+      ],
+      "organism": [
+        "ESCHERICHIA COLI"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 2.5,
+      "deposited": "21-JUL-13",
+      "latest_revision": "30-OCT-24",
+      "primary_citation_doi": "10.1038/cr.2012.66",
+      "chains": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 104,
+      "chain_a_contiguous_segments": [
+        1,
+        4,
+        72,
+        27
+      ],
+      "used_in_manuscript": false
+    },
+    "6X7M": {
+      "file": "6X7M.pdb",
+      "sha256": "6263c33b488652c303aa01ac06adf42d0906a45cbf11ef6f842d08a109a4fede",
+      "git_blob_sha1": "442339dd7a9d30a177ae7e6c5e5597a139bdd48f",
+      "bytes": 279531,
+      "header_title": "LNMK IN COMPLEX WITH 2-NITRONATE-PROPIONYL-OXA(DETHIA)-COA",
+      "molecules": [
+        "BIFUNCTIONAL METHYLMALONYL-COA:ACP ACYLTRANSFERASE/DECARBOXYLASE"
+      ],
+      "organism": [
+        "STREPTOMYCES ATROOLIVACEUS"
+      ],
+      "method": "X-RAY DIFFRACTION",
+      "resolution_angstrom": 1.61,
+      "deposited": "30-MAY-20",
+      "latest_revision": "18-OCT-23",
+      "primary_citation_doi": "10.1021/acs.biochem.0c00893",
+      "chains": [
+        "A"
+      ],
+      "models": 1,
+      "chain_a_ca_sites": 302,
+      "chain_a_contiguous_segments": [
+        302
+      ],
+      "used_in_manuscript": false
+    }
+  }
+}
