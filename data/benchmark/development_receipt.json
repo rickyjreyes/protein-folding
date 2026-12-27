@@ -1,0 +1,805 @@
+{
+ "requested": 200,
+ "accepted": 149,
+ "files": {
+  "1j3a": {
+   "sha256": "23750f8e0b5a4662f2f04659be3fa5855eaaf39becea8c92ec14d3ba0ef202d2",
+   "n": 129
+  },
+  "4h8e": {
+   "sha256": "41b581231fa1184e930cce1b4f6c1ed9526290261ec87abd045aecae97b5265e",
+   "n": 235
+  },
+  "6muq": {
+   "sha256": "48538d3cfe686a6bb7b4a2783b1ac0609b727b788a2d9a002e0bbb96915e3bc5",
+   "n": 267
+  },
+  "2pet": {
+   "sha256": "cd77dc2ce49b796df09fc4ad86da3276a375badef23108c628e4268b13e1ad26",
+   "n": 231
+  },
+  "3lwc": {
+   "sha256": "094be8cbda741d7d354ca5a89d465f34eb11a2c070b2281020156a660f752264",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1p9h": {
+   "sha256": "36718a10ac352b94e2ea73b07fca010cd4525f9f3c3ddea8ca07643046c8cd8f",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4osn": {
+   "sha256": "df81f871e27ef8831116971fb6365b967a1d6656b3ce9b893fec5287921c8490",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "7dgw": {
+   "sha256": "6f86af61148bb6785aae0aab74ac208366e733faf4870e516f018806620ca2d1",
+   "n": 94
+  },
+  "7nru": {
+   "sha256": "dbac4fc21f71444e373001210a0cb22270886fec260c821d6fd5614674be93f0",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "7qpl": {
+   "sha256": "267a4d32dc86ba2f7bea91ede765c13c695c4cb9c7ae292fb9246635595f2555",
+   "n": 295
+  },
+  "4byz": {
+   "sha256": "29ec4a102397632abd92171f5f81566fcd1ec0f2e2748202e3634a1b3f5aea15",
+   "n": 194
+  },
+  "3qoo": {
+   "sha256": "cc16ca191ea94656c8ccc47fb7caa1593388e806769e8377c0dad355449ac939",
+   "n": 135
+  },
+  "4nno": {
+   "sha256": "3f6822bde37961b83d187d7b55840189eae90e63e3683843452be85a05984717",
+   "n": 278
+  },
+  "2vyw": {
+   "sha256": "8571a6861440ffc2fced43a81873dba04075226dd379100328a85c4ff4760b38",
+   "n": 148
+  },
+  "7b0e": {
+   "sha256": "96da6ed4df61b5b41fa363c43a3f0cc6d2b66b2dd23f5c7c4bdb4ea30c6765be",
+   "n": 270
+  },
+  "5ftw": {
+   "sha256": "1e2aa39d6c5ad17e35fed4ba6139687482ddc56238c0b78867ed316b407b9a9b",
+   "n": 255
+  },
+  "3k1u": {
+   "sha256": "4a25bcc90701828e09d5f3c27dd9a44a6f924adcc99d066c7e23ddf7860f376c",
+   "n": 314
+  },
+  "9iid": {
+   "sha256": "1e81b2cffbb60a2df0f0376b08f144304be57b72ca61cc0146e45ebca1eed8d4",
+   "rejected": "fewer than 60 C-alpha atoms"
+  },
+  "5jo8": {
+   "sha256": "038da0591acaaef78ebdcf304a4aa2acbd6001cbd94fa0557e96bbc9bbd035c9",
+   "n": 256
+  },
+  "4g29": {
+   "sha256": "df4194a545beee0c1b7cd822f0e756d4223257118b970a3f3d99c5aeef1e343e",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4jf8": {
+   "sha256": "e6bb29f609d57b3161ae247693607ee9bbbeb28df175179f4761d8152e40bc2a",
+   "n": 144
+  },
+  "3rx9": {
+   "sha256": "57c960d481873650e2c3f0d2e402aabf7cb405b28c645fe82a01f42f5b78b8c5",
+   "n": 130
+  },
+  "2q79": {
+   "sha256": "3491510a0f3721d271a439a2c737a697e30ed7d2aac2384b1b3464cd76de542b",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2qsw": {
+   "sha256": "d0f19897bb08d0082749cb5b9b667b250b9e3c96017d266a114458cc803317d2",
+   "n": 90
+  },
+  "1pbj": {
+   "sha256": "773a5414b1fb0ad6b6eb115c01851bedcfa796c6875761c49fcab5f6e30c6f6b",
+   "n": 120
+  },
+  "7ldq": {
+   "sha256": "46a5c062fd45ef6dfe0615f6b3bb5d29ee43a2c0acc2997ed245a017054e1d0d",
+   "n": 221
+  },
+  "8b55": {
+   "sha256": "c033739b8bf02b418b275889806ea51bf43d008af5f437d7a8da5bfe083db5a7",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2vmh": {
+   "sha256": "a883198392317f9cee2925df88d820913abef3fb6edb842f85fd438bc5f5ed6a",
+   "n": 147
+  },
+  "7urp": {
+   "sha256": "9fdcec8d2f26f3a9ec2d1cd1533540665e3d70c8c7c1c9a1c458367237a02e5d",
+   "n": 159
+  },
+  "9bks": {
+   "sha256": "478b4da4940a72daa5e670387797aec45f8ff392db3d0450340980478f88185e",
+   "n": 73
+  },
+  "6wfv": {
+   "sha256": "9a13f482fbe65f33e2116ea25a5fa0b94ab9665c226e1955a4400d81b817b833",
+   "n": 233
+  },
+  "8k9o": {
+   "sha256": "6c9e0e160cca8404602378be64f94b8b744157d9c9d8792c4678109c7e35a374",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "8fr5": {
+   "sha256": "fc62d296614bf428900e66bba2315e3365d5ffeb2192ff4948c482b7b3d92052",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6mab": {
+   "sha256": "d24311aee72ff3f7d8e615fed3e99fa084a2e089828297c25f70a596564e3979",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4ano": {
+   "sha256": "f5cc5daf8c9a55da5dc2db201b62e7bca7e9ebad1d43754903d450755d324c2e",
+   "n": 209
+  },
+  "7xn2": {
+   "sha256": "12508730eed4188bf99fcf5eb3f96c3750aed567bcceb28a8ff9bb5c78fc903d",
+   "n": 148
+  },
+  "1l2p": {
+   "sha256": "c7529ffcfc292757e87f84240b3aba726351a3a9ff95cb541f76dbfeaf3d5e06",
+   "n": 61
+  },
+  "3p2t": {
+   "sha256": "3aa240e849f13881fd902282a617c84e2522f407f244492ac88fefdc0eaf6349",
+   "n": 194
+  },
+  "2isb": {
+   "sha256": "280d383083075c967a9fd5ef3a685352d3032e42d05c56b019b8c1ba30c9169c",
+   "n": 184
+  },
+  "5jrt": {
+   "sha256": "de69e245435c2d2d634f94518ecc02d877aaef2a17cf06bae151e97b848afa3d",
+   "n": 64
+  },
+  "1qw2": {
+   "sha256": "0115945e004e2fc5711c01b337dcbf9ab4fc9c8db9eaf6de29b1d60f1d9f88dc",
+   "n": 102
+  },
+  "5vgl": {
+   "sha256": "00b411a979c80b1ebe8286e8de84cabccea6cf5f81c5401c579b5dae84c7d05d",
+   "n": 154
+  },
+  "5ouo": {
+   "sha256": "9e10525c073f352c9d64229d8747e4071f03a52c387f49c6ecf98405eb7e5fe8",
+   "n": 263
+  },
+  "1v7r": {
+   "sha256": "a78c86c1fd3003a70b122551f26be1ac5376371c880278c8324b340afb7a7fc6",
+   "n": 186
+  },
+  "1ve4": {
+   "sha256": "a4647e9926ac56a9b5997240ec1837b0b327c0f648a2d75ee0109b4d2cc509ef",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6h17": {
+   "sha256": "fdacbba22de1fffe0b61656ea2e7cbdb6ee44a5c37d68ca62b5d57ba7343a1f4",
+   "n": 193
+  },
+  "1fk5": {
+   "sha256": "5be42d13eff0f8b0fde7637bd1433a03a7a7f861f5ead21c2053141937f62302",
+   "n": 93
+  },
+  "6gn5": {
+   "sha256": "813ea53244c96b5c9a7ab55694bb28dc26a50a408a90651ebacca7f73633f347",
+   "n": 177
+  },
+  "2pq7": {
+   "sha256": "62398bbc807503fec7cd5b63529549e904e68da44d31ebca315852211cb6da17",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2qip": {
+   "sha256": "de431af023c6df8ac2bbb16b0c1a13c4fc21a03ca578b11d75ccd821bf716500",
+   "n": 162
+  },
+  "4b5o": {
+   "sha256": "6f275aa7126589baebddf82ce4939e207ab961393bef57252d05aecfd72b2297",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "3b79": {
+   "sha256": "35d5ed3f6617575a98f2ec9f540072cf9dc0535f100a668c0097d7d56cb3540f",
+   "n": 125
+  },
+  "8a55": {
+   "sha256": "33d618716a24d6663f817c6898eec664d254d68fd36d69e29cab0e86f62a19d6",
+   "n": 118
+  },
+  "8oyw": {
+   "sha256": "6ae59ad41c002e5c117f479cc4d7f899796132db14e4d6ceb58fd7be59652bd8",
+   "n": 178
+  },
+  "3db7": {
+   "sha256": "a5d3e2182b96f5d0c22b071d1088d5cdd69aac7383e274d6efb7c307968ff3fd",
+   "n": 127
+  },
+  "4b9i": {
+   "sha256": "1717c17b16ed6030b4db8ee7463415b1358e105897cdf444cc26be65063f9795",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "9b8d": {
+   "sha256": "40dc42fdacaacd651779680481f635d2e2f851778edcf091bef546cdb951e065",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "3lax": {
+   "sha256": "30a499f63a52bd277d8eaef2c370ca14f19b4e28c8e5c222b3dbaf48fda24340",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4qmh": {
+   "sha256": "66016b2a665044f41b1044dfeccc5ce7291d9968ac10b9882d7131238e07282f",
+   "n": 236
+  },
+  "5e4g": {
+   "sha256": "1ef60fdec50385554e48f30aa9ab3645971d27dba88c190e0cfd4b3018683c07",
+   "n": 108
+  },
+  "1jb3": {
+   "sha256": "c764b7c4942889b9ef24faefca0ed4e5b8c379482fa49c5fbddf8169a939af55",
+   "n": 127
+  },
+  "8jw3": {
+   "sha256": "827e8c2a81a526e9a5a705099cab455d29e1704634eb101e429f824662198c6a",
+   "n": 275
+  },
+  "3w0o": {
+   "sha256": "07d55260eb8a17cb8e11d72fee9c223fafbef3c50a517245e7418c79099f29a3",
+   "n": 295
+  },
+  "3b64": {
+   "sha256": "ae853748b16d27ae863afcbec464e119522e53a81c76081176581687304eda2b",
+   "n": 112
+  },
+  "3hms": {
+   "sha256": "ec26dc8f706527a1282540d49695ba51ebd693f241459b28885b80fb8b36f29b",
+   "n": 91
+  },
+  "5abs": {
+   "sha256": "021629de1db6c63473033287cdbccb1d87e2584edd4f99dc927034f89a727fef",
+   "n": 66
+  },
+  "2ibl": {
+   "sha256": "b54d05943f24d3625c7b9559f125264173bd5750d3c0777fecf83ffc62e6b4c4",
+   "n": 108
+  },
+  "6vjg": {
+   "sha256": "1483d63c65fa7cfb67dd60760a5a71d920f7aaf4cb657cf00546acc51efdc0fd",
+   "n": 104
+  },
+  "5eq7": {
+   "sha256": "fe89967e99dff14e64c85f453548375112686b241568bfc50050679d728e95b2",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "5ko9": {
+   "sha256": "8264acbf30bc63ae0ad5dde3ef2283783852a5784adbe6d9f9ec2233b7a1017f",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6bnz": {
+   "sha256": "c2d3a098e4bb20d0453068f169fa1e138847265e105957311a8ae99268dc4bda",
+   "n": 277
+  },
+  "3lhe": {
+   "sha256": "500154032050f57d428dc04295c68f79b5962eb1f59b577181cda5a83f6f2173",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2ip6": {
+   "sha256": "612cdaebad856feb47780f2c98cfb756004f399b24b7c9f366bd852dde25cb65",
+   "n": 87
+  },
+  "6w90": {
+   "sha256": "e4bc5f28aa019ff4dfb3a84cece61ac9a6623c169ac268d266b1f3d498af7dbc",
+   "n": 130
+  },
+  "2opc": {
+   "sha256": "1742b71ce75005895f0a4ad356d9f388ce528a6b65a2ee0c3a43c52fc658b074",
+   "n": 115
+  },
+  "9d2s": {
+   "sha256": "61a9218ec4c054f619cc13fc8cb8ba7cfa74968923eb0331a32202f8a692cec8",
+   "n": 182
+  },
+  "5a0n": {
+   "sha256": "4827941e00c1506b6fc888802d90568262199be1a53491491b25fa18cc226419",
+   "n": 214
+  },
+  "3tjy": {
+   "sha256": "9579069e39ae99e0fe1cb93a4e92788110d6ad211c27c74b791eac9e0e5aa6fc",
+   "n": 78
+  },
+  "1qcz": {
+   "sha256": "620550f587f7c83166a11f9d75a7fe7b2fad6a60a1644096445b6f16783aa649",
+   "n": 162
+  },
+  "2fi1": {
+   "sha256": "72990a98f1dee98d90e3564c0b4e8e6a8fc5e33e764d1eaa6d68f3f1741352a1",
+   "n": 187
+  },
+  "3cje": {
+   "sha256": "a221477a8a55e992c42920940d557917159e000934abd26bab26293ca1cd68d1",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2wqp": {
+   "sha256": "bfd8dc8c2940dc77ed6ddad820a24f53b4ad63acbbdf3650d3bed937d18c0fab",
+   "n": 348
+  },
+  "1lwb": {
+   "sha256": "235d4aaf2fe11e2f2dd090b5920fcc825f4ab98ef5d21ec845a565d0f1452e97",
+   "n": 122
+  },
+  "1hh8": {
+   "sha256": "4f3031e56beb61e3239e251b394575241ddfc097a5c916489ba59216ecec445b",
+   "n": 192
+  },
+  "6x6b": {
+   "sha256": "12b5934989750a43e8896b979fd8be8f76b6e1a6528fd56927cd7bd947eb4a7b",
+   "n": 255
+  },
+  "2q9k": {
+   "sha256": "d9f249caeb69a11f63221933e53ba30cd345be8f9ce195638f5912a2c4402301",
+   "n": 147
+  },
+  "1r9w": {
+   "sha256": "a6813266697030e2249475ac5534bb9c4f49037469417fe9582c169e1a8f6283",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1wjx": {
+   "sha256": "30492752ed31e0c162f85589a157b80c75af653f212c43a085582fc1c7cc1992",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "7eo3": {
+   "sha256": "20408e5f56e08cce51fd8b65d831acf9c849d3b59ff86457c409378c7ac4b9c3",
+   "n": 282
+  },
+  "6e7e": {
+   "sha256": "3325b52e46701a486499020045967d8987133d5e3e4a8f0cfd814bf8ac8a6e02",
+   "n": 169
+  },
+  "4dhr": {
+   "sha256": "ff544899df39b70bf520f0616b312663cf3fb1fb121fb4022d1469dad07dd459",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1wol": {
+   "sha256": "96041a3be17911956ee17b04c8dd954d6a1bfeb01c05592ef5d4c33c87eba142",
+   "n": 122
+  },
+  "8qqc": {
+   "sha256": "bd0c1ddb1b580ab3666bef72cb0f3f04f8576ded1967d4c668128967f7335ab7",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "5ohq": {
+   "sha256": "91e2e2883f462cb551ca99f4032d2a812b9eed918109abf0439baacf92bf7e06",
+   "n": 110
+  },
+  "1h7n": {
+   "sha256": "d60c10026cf939dae1e6b62f52e68074a05331c65dbb3f171ad8bd8c5117379d",
+   "n": 340
+  },
+  "1kgd": {
+   "sha256": "9d0fb54d7547566ae82decc8149d2ad0e65ef277ea0066a11d7149c4ede9c8d5",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "7al1": {
+   "sha256": "9cf38b03b6b4cbd584a27ffde5538f70917f5197aa9f09eb107bf9f21dd5f320",
+   "n": 85
+  },
+  "1wlu": {
+   "sha256": "c977b16ebe71f3d13debf514847119ef7cb0be48b26b065b726b91f1e9a80353",
+   "n": 117
+  },
+  "4gmq": {
+   "sha256": "49dfc5a18aa9504d49ee4d23bdde912c440e710d77c0a5d57e2fc682eef8d4fb",
+   "n": 92
+  },
+  "5hwi": {
+   "sha256": "0f51407297c27e2c4d6bd0c8574c93254c139ab24082579f7badfcf25b167f69",
+   "n": 208
+  },
+  "3ccg": {
+   "sha256": "6fe5de90e5a849eb25e81b0f70f825d3b0768909008b465dfd9c53adc8c48ce9",
+   "n": 189
+  },
+  "1ufy": {
+   "sha256": "aa3f52bce58af0dc567cd193b2c52fa404b11704182ea28a3328ad15d2cf9db7",
+   "n": 121
+  },
+  "5w2i": {
+   "sha256": "a5c8525a172fd39e7acd0618267c6e669a8262e5683605cf7cde9ea97393b4d4",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4dk2": {
+   "sha256": "8d5e1984d27ce92f1b8560cbc31d0bf8b324362b448d7f70162a156c757ce505",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2x4l": {
+   "sha256": "551d0d8eb9b5439255209dae978eec7e2e721d9d08c43d272cbd298a795f186f",
+   "n": 298
+  },
+  "7o4p": {
+   "sha256": "14dd03e81bb81863175a9f69990d7eee8d20fa9ffc058af134daee3b00b565e2",
+   "n": 141
+  },
+  "6iyy": {
+   "sha256": "c3a65881d537b9f3f9eceb7f959647ce1258d0f0d7e072840c979d260731d37e",
+   "n": 312
+  },
+  "4oa3": {
+   "sha256": "bb7102c9902e4429f7bf2952c111f2250b7594c9410f5656f127cf58fe96ca1a",
+   "n": 141
+  },
+  "3onh": {
+   "sha256": "de2bb80651a0d76599d3407344b546b60659b7900680895800c39fcd6822dc17",
+   "n": 113
+  },
+  "3p1g": {
+   "sha256": "535afb136c2c34ee718e8d48665bd0b852aeb66af83b63da21b9a6d666d99b43",
+   "n": 157
+  },
+  "7sew": {
+   "sha256": "cf2def1efae28dc424166ce073684fd69374cef2b1cb33c083a1c1a0e3fc3c4a",
+   "n": 321
+  },
+  "4rti": {
+   "sha256": "4c4df5a80c8fce983da0506c66bd5614cda3ade2fdcd3c7e9d64caa68ab3efc7",
+   "n": 175
+  },
+  "6dcm": {
+   "sha256": "5b752bd64551cb61e5aeeeb86323d10e694c95cc8ff7ef39a650d8fc1645afbc",
+   "n": 85
+  },
+  "7dcn": {
+   "sha256": "acf7de1cc14715c0d5f4f3ff57b41d00ca55c702c7e685660d46274c99a1becb",
+   "n": 182
+  },
+  "3rnl": {
+   "sha256": "d49f3970b2675835ef0ec392cb92d93bb87512be7f853c7842b3f100982c373f",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "9h9y": {
+   "sha256": "c8c00967d303fa332b58c3fdba7e0c28e99f6a4323d4635dcd8bfb4fdd1f8fb7",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "9ei6": {
+   "sha256": "d7a3024d30b54f7f294e6019ebf2a6a9a890ae23750df5a6c29ea305f410dafc",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "5hus": {
+   "sha256": "090cac6858d79fd05af3cc81d0556363bc2e3212dbf8605046060fc5f366bb31",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4onr": {
+   "sha256": "ce461c490363f94eb591cbadd53b35af36de318c693a8572ad10bacd3bdbc44b",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4k7b": {
+   "sha256": "120078f8d61a806948ac34eac021e7bda216a84f2b3f89e63525213b8fb8b37b",
+   "n": 111
+  },
+  "1us0": {
+   "sha256": "bde3671aeba144803a211935f0fab7eebb418d71f30b76784a7492ae13568966",
+   "n": 313
+  },
+  "1pwa": {
+   "sha256": "72c017c61467fea7f3574be245cbc03ee7a6e4dd124eef3af65dad88f4dbbede",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4esq": {
+   "sha256": "23c1904758bd2bf2d879f0f8c9f228b1c183ee8a6215075b221c7e07ae8e42bb",
+   "n": 194
+  },
+  "2erf": {
+   "sha256": "a24273856f66033b16949236e26ce1e4f43b82c6a4da037fe33190471dc25850",
+   "n": 209
+  },
+  "7zug": {
+   "rejected": "download: HTTP Error 404: Not Found"
+  },
+  "6yzg": {
+   "sha256": "ea8b41cbf45897e7a5bffaa1090e8612da2b045b24ca1a1bdbbfd236ee545b5b",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "3c7x": {
+   "sha256": "69cf2e4389dfcfcec66263de93babc75493e0bad24df65b2323ece3b30ba0da8",
+   "n": 196
+  },
+  "8g8k": {
+   "sha256": "d572d6ebe5090d197da1435ba452a1b5daf304fbcfc11ef62ae2ebf05f5c7cc9",
+   "n": 162
+  },
+  "2pq8": {
+   "sha256": "0efdd721bb0d6647235c460025e9a9fbdefad4ce17bb5607f2e3566bf3350347",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "9ga6": {
+   "sha256": "9c32cec34d59d19d1ec177be413e5b32fa8870a8caa434c1b35c12bdfe65dcb1",
+   "n": 317
+  },
+  "7wr2": {
+   "sha256": "29197105a2c6f9b1eda5d7ac8859d0120dce9c56f28de602d55027a900714c63",
+   "n": 136
+  },
+  "1k6k": {
+   "sha256": "5e43e5855e24091213de9a9a6779fe60b30a57d971d4c7c3700c1c6736412bf9",
+   "n": 142
+  },
+  "4r75": {
+   "sha256": "1356d9a7eccd669e4a72ee41ebe7615178cb3a48f1a8f10ef83e3e573d1f9a03",
+   "n": 318
+  },
+  "3jz9": {
+   "sha256": "d65b7bb6bf527b6854ef4043a82db9d9e1272c8c3bbe899baf43cda8da874651",
+   "n": 197
+  },
+  "1lo7": {
+   "sha256": "a1533963826f679f262c62101199ab25d1727d1ba5699bf00953ccd8c7391b9f",
+   "n": 140
+  },
+  "8oys": {
+   "sha256": "3cd76c20c473c4c93d49d227f95d41c661211cfa31ce9feb0cba61843e380e1b",
+   "n": 188
+  },
+  "6wfi": {
+   "sha256": "4d95ed424725362bcd05ca77e4767ad8c214445e332e8bd70cb210ec9a09eef9",
+   "n": 144
+  },
+  "1xjt": {
+   "sha256": "3d2af22df4ae97b4511f6819e062c0190ea0e3aa7eee73843ffcf8e4fae9304f",
+   "n": 178
+  },
+  "4o0k": {
+   "sha256": "656811b05f933259150042003a978360dbe992febbd1ea393a7adaadb6762fa9",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "5tpi": {
+   "sha256": "5d315895b11d09586841205429415c6e444c3b5acc30af73ef10619a95a802d9",
+   "n": 205
+  },
+  "8gbe": {
+   "sha256": "bd3c893b595ea8966470d815eb9f7e7bab7d282ecdf6292f7a0a901782adf81c",
+   "n": 205
+  },
+  "2ymv": {
+   "sha256": "6d7bddf75cb539c9bd61edc2f27c26353352db3576c38597dfd81f219e594401",
+   "n": 327
+  },
+  "6utc": {
+   "sha256": "d27ca1b425d6f54e3843d6fb82856e42bea1d94e1ab080a7d739a5b1ddc7b977",
+   "n": 91
+  },
+  "5uvr": {
+   "sha256": "fefe54ca93a4821fcdfad5183cbb76b823e10f7d4c99a36a546db1a09cfb64e5",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2p25": {
+   "sha256": "c96e4370e255ec63ea8e26917f0d6efed3b0196b404949987bb81ec07b43a9b4",
+   "n": 126
+  },
+  "3vmv": {
+   "sha256": "3c690af8f8b696889e08b656cd731aba2fdb2f644c7da3673f9c5aeb0ba8ae2e",
+   "n": 324
+  },
+  "6kfa": {
+   "sha256": "f2162764ed3a06b72a1da12fc1b16505fb765badaa9a678fb1fb22e07b9db01e",
+   "n": 162
+  },
+  "3lo8": {
+   "sha256": "cc38abcbf03ecb841d252139a0a0edfcf7799f67123cecc08ff8414f0c8c4320",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6sld": {
+   "sha256": "12beabfa0bfc530a4e82606e0cdb478abfb95af2d93afd1c33bc05ab4a7a6686",
+   "n": 307
+  },
+  "6jcc": {
+   "sha256": "f6e1d19ccd045d0b1a0f82a2b9ef343cd400a9802dd2d4f78e8011722f4adc80",
+   "n": 97
+  },
+  "6bxd": {
+   "sha256": "271f6ddd9e9e8d5b9271ef6c90ad3239bff79e6ba77083abee5c5ed31b15be0d",
+   "n": 192
+  },
+  "2ril": {
+   "sha256": "69082a55b421026d11bc7c3de56ed2284984a7486755b3f84a4ddea8f8e57d3f",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "4lbh": {
+   "sha256": "4cd536a13f029e81d39215aa26fcf3395404e29a3f11f188224334da9379bcae",
+   "n": 94
+  },
+  "3gs9": {
+   "sha256": "01c853d809d18796c9add3e70b9d8ccd29bc63ade39033923aa9a3f9fd278881",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "8gqq": {
+   "sha256": "6e04cd512d942d6a7c700f7d0906c8b7d52146e4e63340b7d72c308f6b92616c",
+   "n": 99
+  },
+  "4wcj": {
+   "sha256": "e2275644dbfe68aaf8affc632bbe57fe0b4b6d94a075591d58f61e35070cd20a",
+   "n": 233
+  },
+  "2ou6": {
+   "sha256": "41a639b894c550d7dd43a2ed7e5529cd190cf47635f334eaf56db736d3730789",
+   "n": 183
+  },
+  "3bv4": {
+   "sha256": "3991c767bd0055a3c3796f4086d72a200f2e8385a3d5f6ce6ef2bb6568f9eccc",
+   "n": 341
+  },
+  "8a4o": {
+   "sha256": "9beeba9ab4be8bc7fe5a9fd774a724b225d68866fc0c33b041c90bdbc1ff2271",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "3nov": {
+   "sha256": "b4b16993dff64cba56b79db2e9e82c37360944ffb7e786723202295632257715",
+   "n": 230
+  },
+  "8k8f": {
+   "sha256": "1c02412c94e38159d882c81a2faa080f798f06efd0cac62988c3df7d43fc947e",
+   "n": 179
+  },
+  "6o1b": {
+   "sha256": "17f0dd7afaa50e5564e97b40abbceb8acbc663bb509d647440f3d6d30c7da9ff",
+   "n": 139
+  },
+  "2hly": {
+   "sha256": "aa14f65bf8e5e70dc465b8e249a5abc8fe69aa0137e994a8cb2e136b5caa73cd",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "2cul": {
+   "sha256": "d00839c78e40b66a4b2f0ad2bb9f0b16ec0e0b2715583cae544e1f807938d141",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "8qzv": {
+   "sha256": "74b19700ed7809e863d09d59757d8fd8a23ffe0f5c35a17d5fb373aa8a715f5b",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1odm": {
+   "sha256": "15c5c3b378ef84913bfe4a45f1c2e130ae5c5f4e6e3ca43a78034ca5ad7642e6",
+   "n": 329
+  },
+  "5h1d": {
+   "sha256": "d2837dd893e3f488887d6105d42be226a5e13ef183802b6933e5af85bea81d53",
+   "n": 135
+  },
+  "7jjk": {
+   "sha256": "b42fe7ca96f1b79c86fff3684d3b22172d71642dee8ca5823acaf183fe5f8005",
+   "n": 71
+  },
+  "1rw1": {
+   "sha256": "faad325a6caf41600293d68a991f185b8804a3baddbc164706143626fdf7708d",
+   "n": 114
+  },
+  "3cp5": {
+   "sha256": "4a6c0f9bb72f8058b8dfd517e0d00ff91137d013880af38b22d7d77c43e3c868",
+   "n": 116
+  },
+  "2hhc": {
+   "sha256": "3411e8f1db27146aa9239337c26fb6c9d845e2a4af05f791b848f2f6bd2f50a4",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1gv2": {
+   "sha256": "30d5bdbd42a5e816bc958c65a0ca256e22d04ad1c242d1cb927d74e5472885f1",
+   "n": 102
+  },
+  "7zoi": {
+   "sha256": "8d8f05ce27f08c8955fb6d1f1b4c7bb734f337e0b607cfa13c785d323ab16387",
+   "n": 124
+  },
+  "6ao9": {
+   "sha256": "1fc43e118f7ab4ca2add15a7310306d00ac46516304a9e76e4bdad8a3749c3a8",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "9ucn": {
+   "sha256": "863b1f32c13d07b709f1484f62d0bda9fea47a62c9c5bf64036530cfc6ae63c3",
+   "n": 94
+  },
+  "1ks9": {
+   "sha256": "36ca3db94417f44d4217373f39d940cfe9b10952e18a672db0b10747cc4ab69f",
+   "n": 291
+  },
+  "4aan": {
+   "sha256": "45457b4af552680c1fa7cd1f92522e85b2cbd9e4420d73294d2ebd90f06c0c37",
+   "n": 323
+  },
+  "1jm1": {
+   "sha256": "b7879333d367cae5e52115e64aa7c843f83512f5ec4aa805224702d20d196a58",
+   "n": 202
+  },
+  "7tfm": {
+   "sha256": "8029cbcdac576a576a493b16cbd10ccd20d7e9b4537e8b1783b80a761ac9264a",
+   "n": 142
+  },
+  "2e8e": {
+   "sha256": "04ecc23bd4218d0c337211b2008bb29f041c2db0bda478236f5ad7b916fa2495",
+   "n": 132
+  },
+  "7ur8": {
+   "sha256": "1291f74fa003942abb6f20d894027675ccf081e313c8a8d6b3babb2746f598e4",
+   "n": 71
+  },
+  "1mc2": {
+   "sha256": "e29a187ced0caca6406f7e1b47e5c0f0f933c1855157478c436dd2bed96a97c8",
+   "n": 122
+  },
+  "5h0m": {
+   "sha256": "a99fcaf78b12976d00db4cd109415f7ed3c1d1f930819706e8e1c97b90824054",
+   "n": 92
+  },
+  "1iqz": {
+   "sha256": "f51663f169a202efd5d7318ed10f1175bc0c7db76d8282ced66c582adc33d3f2",
+   "n": 81
+  },
+  "4qdj": {
+   "sha256": "33653037d4c976bc9a4c25513726582a429f50cd9f0cd3c67027d74018ace6cc",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "1vyk": {
+   "sha256": "55493d6b43ed8826665e8b40514152530a3197908c97bafb3ad15d81be897b5b",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6iw3": {
+   "sha256": "8653079997f183f9788038dc98922323272106ccabd155bb2b602b189b7bd228",
+   "n": 81
+  },
+  "4jf5": {
+   "sha256": "13d9b5589a8b40d600753b839f41572e6b585a433b85a28cce6150ca00392bfb",
+   "n": 242
+  },
+  "3iqt": {
+   "sha256": "24d339b985125ffcb211a7350f4b1018067c2ff649762e01c593e07f25f20f82",
+   "n": 123
+  },
+  "3n90": {
+   "sha256": "a522df9bafa2e702719915ac9aaa8168a9a3264a2d7c191ef69fb30bab4edeb4",
+   "n": 145
+  },
+  "2x9z": {
+   "sha256": "a4f7a91033aac0cdeff382f8670c1de66d3a49376f7e3486c2a5646532e63ea4",
+   "n": 262
+  },
+  "3trc": {
+   "sha256": "63abc457c25cd7f76b7ac6e3aa66cc33347d47f328fb625e32bc117fab4124fc",
+   "n": 168
+  },
+  "4nsm": {
+   "sha256": "9772c1075b279ba705e9dbc44fd90c91c7cc319a37cefb4e196fc3b29e265ad8",
+   "n": 71
+  },
+  "1lr7": {
+   "sha256": "c6ac8954454cf0a89fd9f6e1f730c055b62a067224b7b89821458f824baf6b87",
+   "n": 73
+  },
+  "3d40": {
+   "sha256": "422e67f16c09ff3df2ffb4a9a273e174ac13d162ec3e2616c2783a4e79486c3f",
+   "rejected": "longest unbroken segment below 60 residues or 90%"
+  },
+  "6uxf": {
+   "sha256": "d98b0954fcda34d0e134391f4a767194bfdec9358574d033efae268325c6a2c1",
+   "n": 240
+  },
+  "3i94": {
+   "sha256": "476cabddaa57305e1ef15ebd7f6be17d4bb2acda04e282c31beaf9308567c4a9",
+   "n": 243
+  },
+  "2wlt": {
+   "sha256": "9185c876f04418b80ef5360fe99c77ee9309de66463986677cdd75a8be8872d2",
+   "n": 326
+  },
+  "2rbk": {
+   "sha256": "10fe82a65614c558ba4c1927fbfbfda65ca8480e5de53d1ddbc306b0b4879fed",
+   "n": 261
+  },
+  "4uqx": {
+   "sha256": "72dfd126524cee939733f0343ca2bf3218f1e7c39c7d8b897f3abe3618886076",
+   "n": 262
+  }
+ }
+}
