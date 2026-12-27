@@ -23,7 +23,8 @@ A pattern scan can miss secrets of unusual form.
 
 - Added a supported package, tests, controls, machine-readable results, figures, documentation,
   citation metadata and hosted CI.
-- The older workflow, which used a self-hosted runner, now starts only by hand.
+- The older workflow, `lean-rigid-translation.yml`, now starts only by hand and runs on
+  GitHub-hosted machines. No workflow in this repository uses a self-hosted runner.
 - Added notices to `WCT_RESULTS_SUMMARY.md` and to the synthetic-data folders.
 - Historical code, outputs, structures and Git history are unchanged.
 
@@ -31,7 +32,8 @@ A pattern scan can miss secrets of unusual form.
 
 The author chose the most protective option: all rights reserved, with permission only for
 non-commercial scientific review and replication, and no patent licence. See
-[LICENSE](../LICENSE). This is a custom text, not a standard open-source licence.
+[LICENSE](../LICENSE). This is a custom text, not a standard open-source licence, and
+legal counsel has not yet reviewed it. It does not withdraw rights granted earlier.
 
 | Content | Terms |
 |---|---|

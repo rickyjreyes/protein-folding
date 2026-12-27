@@ -194,7 +194,8 @@ release with AI assistance (Claude Code) and need the author's review. Cite this
 **All rights reserved.** You may run this repository for non-commercial scientific review and
 replication, and publish what you find. Any other use, including commercial use and
 redistribution, needs the author's written permission, and no patent licence is granted. The
-[LICENSE](LICENSE) has the full terms. The PDB files are CC0 1.0.
+[LICENSE](LICENSE) has the full terms. It is a custom licence that legal counsel has not yet
+reviewed. The PDB files are CC0 1.0, and other third-party material keeps its own licence.
 
 ### Related work by the author (preprints)
 
