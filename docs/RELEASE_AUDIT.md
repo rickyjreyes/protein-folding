@@ -29,16 +29,15 @@ A pattern scan can miss secrets of unusual form.
 
 ## Licence
 
-The repository has no licence, so nobody may reuse the code beyond what the law and GitHub's terms
-allow. **The author has to choose.** Recommendation:
+The author chose the most protective option: all rights reserved, with permission only for
+non-commercial scientific review and replication, and no patent licence. See
+[LICENSE](../LICENSE). This is a custom text, not a standard open-source licence.
 
-| Content | Suggested licence | Why |
-|---|---|---|
-| Code | Apache-2.0, or MIT if brevity matters more | Permissive. Apache-2.0 includes an explicit patent grant from contributors: an advantage for users, but one to consider first if patents are planned |
-| Text and figures | CC BY 4.0 | Same as the Zenodo preprints |
-| `*.pdb` | None needed | Already CC0 1.0 |
-
-After choosing, add a `LICENSE` file and a `license:` line to `CITATION.cff`.
+| Content | Terms |
+|---|---|
+| Code, text and figures | [LICENSE](../LICENSE) |
+| `*.pdb` | CC0 1.0 |
+| Preprints on Zenodo, including the code printed in the manuscript's Appendix C | CC BY 4.0, as published there |
 
 ## Known gaps
 

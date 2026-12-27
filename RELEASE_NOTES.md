@@ -11,6 +11,7 @@ First release candidate intended for outside scrutiny. A research preview, not a
 - `scripts/reproduce.py`: recomputes every reported number and compares it with `results/`.
 - Tests, hosted CI on two Python versions, and a hosted build of the Lean proofs.
 - Documentation of the mathematics, data provenance, validation and results, and `CITATION.cff`.
+- `LICENSE`: all rights reserved, with limited permission for scientific review.
 
 **Confirmed**
 

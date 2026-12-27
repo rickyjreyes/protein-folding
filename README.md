@@ -191,8 +191,10 @@ Richard J. Reyes. The `wct_protein` package, controls and documentation were pre
 release with AI assistance (Claude Code) and need the author's review. Cite this repository with
 [CITATION.cff](CITATION.cff), and the manuscript for the theory.
 
-**No licence has been chosen yet**, so default copyright applies to the code and text. The PDB
-files are CC0 1.0. See [docs/RELEASE_AUDIT.md](docs/RELEASE_AUDIT.md).
+**All rights reserved.** You may run this repository for non-commercial scientific review and
+replication, and publish what you find. Any other use, including commercial use and
+redistribution, needs the author's written permission, and no patent licence is granted. The
+[LICENSE](LICENSE) has the full terms. The PDB files are CC0 1.0.
 
 ### Related work by the author (preprints)
 
