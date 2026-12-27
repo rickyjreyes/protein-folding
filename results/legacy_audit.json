@@ -1,0 +1,165 @@
+{
+ "wct_results_csv": {
+  "1CRN": {
+   "label_in_csv": "unknot",
+   "initial_energy": 2.6391705430458408,
+   "final_energy": 3.053624887125272,
+   "final_length": 132.2720435377049,
+   "energy_per_length": 0.023085943223178668,
+   "ca_atoms_read_all_chains": 46,
+   "max_relative_difference_from_csv_roundoff": 1.2567724638756772e-13
+  },
+  "1UBQ": {
+   "label_in_csv": "unknot",
+   "initial_energy": 3.37351430686185,
+   "final_energy": 3.9433420927516263,
+   "final_length": 258.8559126217774,
+   "energy_per_length": 0.015233733905523605,
+   "ca_atoms_read_all_chains": 76,
+   "max_relative_difference_from_csv_roundoff": 2.1826984664130578e-13
+  },
+  "1J85": {
+   "label_in_csv": "trefoil",
+   "initial_energy": 7.729786504759952,
+   "final_energy": 27.694302448116467,
+   "final_length": 452.111028544364,
+   "energy_per_length": 0.06125553392776599,
+   "ca_atoms_read_all_chains": 156,
+   "max_relative_difference_from_csv_roundoff": 2.7906454924675472e-11
+  },
+  "1Z3H": {
+   "label_in_csv": "trefoil",
+   "initial_energy": 150.18002665034476,
+   "final_energy": 157.43934158726302,
+   "final_length": 4677.075602511442,
+   "energy_per_length": 0.033661919320423866,
+   "ca_atoms_read_all_chains": 1839,
+   "max_relative_difference_from_csv_roundoff": 1.7119639039719914e-13
+  },
+  "1XD3": {
+   "label_in_csv": "figure8",
+   "initial_energy": 40.19142488283032,
+   "final_energy": 43.08642936934747,
+   "final_length": 1918.4349935618225,
+   "energy_per_length": 0.022459155256208056,
+   "ca_atoms_read_all_chains": 639,
+   "max_relative_difference_from_csv_roundoff": 4.949374243778948e-13
+  }
+ },
+ "synthetic_knots": {
+  "unknot": {
+   "label_in_script": "0_1",
+   "computed_type": "0_1",
+   "curvature_energy": 1.2566241370062219,
+   "curvature_energy_at_double_size": 0.6283120707726821,
+   "curvature_energy_times_length": 39.47760570563712,
+   "writhe": 0.0,
+   "max_vertex_displacement_in_flow": 4.788476094249821e-14,
+   "in_results_summary_table": true
+  },
+  "trefoil": {
+   "label_in_script": "3_1",
+   "computed_type": "3_1",
+   "curvature_energy": 2.857517086681131,
+   "curvature_energy_at_double_size": 1.4287585436773282,
+   "curvature_energy_times_length": 247.10228597448386,
+   "writhe": -1.6713961740343535,
+   "max_vertex_displacement_in_flow": 0.003084456946364767,
+   "in_results_summary_table": true
+  },
+  "figure-8": {
+   "label_in_script": "4_1",
+   "computed_type": "4_1",
+   "curvature_energy": 4.989875412035264,
+   "curvature_energy_at_double_size": 2.4949377064224185,
+   "curvature_energy_times_length": 643.1152114795575,
+   "writhe": 0.044041447478450735,
+   "max_vertex_displacement_in_flow": 0.005352423788369368,
+   "in_results_summary_table": true
+  },
+  "cinquefoil": {
+   "label_in_script": "5_1",
+   "computed_type": "5_1",
+   "curvature_energy": 7.37156256439971,
+   "curvature_energy_at_double_size": 3.6857812824621408,
+   "curvature_energy_times_length": 902.9589421012106,
+   "writhe": -3.388819468375364,
+   "max_vertex_displacement_in_flow": 0.004412509449315448,
+   "in_results_summary_table": true
+  },
+  "three-twist": {
+   "label_in_script": "5_2",
+   "computed_type": "0_1",
+   "curvature_energy": 38.93401694116898,
+   "curvature_energy_at_double_size": 19.46700866616599,
+   "curvature_energy_times_length": 2156.3070921231883,
+   "writhe": 0.402552051535325,
+   "max_vertex_displacement_in_flow": 0.014039961249366777,
+   "in_results_summary_table": false
+  }
+ },
+ "topology_flow": {
+  "max_abs_returned_gradient_roundoff": 7.105427357601002e-12,
+  "note": "bulk-translation derivative, proved identically zero in Lean"
+ },
+ "linking": {
+  "hopf_link": -0.9996710564765096,
+  "hopf_link_torus": -0.5054998737689028,
+  "hopf_link_torus_minimum_distance_roundoff": 0.0,
+  "note": "hopf_link_torus curves intersect, so its value near 1/2 is not a linking number"
+ },
+ "synthetic_74_curves": {
+  "all_identifiers_synthetic": true,
+  "n_total": 74,
+  "n_valid": 68,
+  "mean": 58.43053530216617,
+  "sd": 47.35479279067467,
+  "platform_sensitive": {
+   "gmm_bic_components": 5,
+   "null_fraction_selecting_2_or_more": 1.0,
+   "null_component_counts": [
+    3,
+    5,
+    8,
+    7,
+    3,
+    3,
+    3,
+    3,
+    6,
+    3,
+    6,
+    6,
+    4,
+    6,
+    4,
+    7,
+    5,
+    3,
+    6,
+    8,
+    2,
+    4,
+    4,
+    8,
+    8,
+    3,
+    3,
+    3,
+    3,
+    4,
+    4,
+    3,
+    5,
+    5,
+    4,
+    5,
+    6,
+    4,
+    7,
+    3
+   ]
+  },
+  "null": "40 single-lognormal (unimodal) samples matched in log-mean, log-SD and size"
+ }
+}

@@ -1,3 +1,10 @@
+> **Superseded (27 December 2026).** This is the original summary, kept unchanged below. Later checks
+> overturned its main findings: the curve labelled 5₂, missing from the table, is an unknot with the
+> highest energy (38.93); the energy scales as 1/size, so the ratios are not a discrete spectrum; the
+> flow barely moves the curves; and several protein names and knot labels are wrong. See
+> [docs/RESULTS_INVENTORY.md](docs/RESULTS_INVENTORY.md) and
+> [docs/DATA_PROVENANCE.md](docs/DATA_PROVENANCE.md).
+
 # WCT Knot Spectrum Analysis - Results Summary
 
 ## Key Findings from Synthetic Knots

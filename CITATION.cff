@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it and the manuscript below."
+type: software
+title: "Protein backbone geometry in Wave Confinement Theory"
+abstract: >-
+  Code, structures, results and negative findings for the spectrum of a
+  curvature-torsion operator on experimentally determined protein backbones.
+  It analyses known structures and does not predict protein folding.
+authors:
+  - given-names: "Richard J."
+    family-names: Reyes
+    orcid: "https://orcid.org/0009-0005-5975-8718"
+version: 0.1.0
+repository-code: "https://github.com/rickyjreyes/protein-folding"
+keywords:
+  - protein backbone geometry
+  - spectral analysis
+  - curvature and torsion
+  - protein knots
+  - reproducibility
+references:
+  - type: article
+    title: "Wave Confinement Theory: Spectral Scale Invariance from Elementary Particles to the Cosmos"
+    authors:
+      - given-names: "Richard J."
+        family-names: Reyes
+        orcid: "https://orcid.org/0009-0005-5975-8718"
+    year: 2026
+    doi: 10.5281/zenodo.25682647
+    notes: "Preprint, not peer reviewed"
