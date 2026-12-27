@@ -11,6 +11,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts/benchmark")]
 import analyse as A  # noqa: E402
+import tie_check  # noqa: E402
 from wct_protein import backbone, controls, predictive as P  # noqa: E402
 
 result = lambda n: json.loads((ROOT / f"results/benchmark/test_{n}.json").read_text())
@@ -93,13 +94,16 @@ class Registration(unittest.TestCase):
 
 class Recorded(unittest.TestCase):
     def test_recorded_scores_recompute(self):
-        stored = result("primary")["per_protein"]
+        # The free chain (mirror symmetry) and contact networks (equal contacts) give exact ties.
+        # Roundoff splits them differently on each machine, so every model is checked with ties
+        # restored, and the registered raw scores are checked for the models without ties.
+        raw, tied = result("primary")["per_protein"], result("ties")["per_protein"]
         for rec in A.load("test")[::60]:
+            for name, value in tie_check.one(rec).items():
+                self.assertAlmostEqual(value, tied[rec[0]][name], delta=2e-5, msg=f"{rec[0]} {name}")
             for name, value in A.scores(rec).items():
-                # Residues with identical contacts tie exactly in the contact network, and roundoff
-                # decides their order. Swapping one tied pair moves rho by at most 12 / n^2.
-                tol = 24 / len(rec[2]) ** 2 if name in ("gnm", "hybrid") else 1e-4
-                self.assertAlmostEqual(value, stored[rec[0]][name], delta=tol, msg=f"{rec[0]} {name}")
+                if name not in ("free_chain", "gnm", "hybrid"):
+                    self.assertAlmostEqual(value, raw[rec[0]][name], delta=2e-5, msg=f"{rec[0]} {name}")
 
     def test_registered_decisions_follow_from_the_scores(self):
         p, s = result("primary"), result("summary")

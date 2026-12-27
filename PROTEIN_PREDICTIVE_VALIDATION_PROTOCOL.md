@@ -141,5 +141,5 @@ The text above is unchanged since registration. The frozen code and thresholds w
    were not compared with any prediction. 27 of the 40 passed the filters. Leaving those 27 out
    changes no decision: H2 has p = 0.0019 instead of 0.0018. The list is in
    `data/benchmark/early_downloads.json`.
-2. **Added after the results were seen:** `scripts/benchmark/posthoc.py`. Its output is exploratory
-   and is labelled so wherever it is quoted.
+2. **Added after the results were seen:** `scripts/benchmark/posthoc.py` and `tie_check.py`. Their
+   output is exploratory and is labelled so wherever it is quoted.

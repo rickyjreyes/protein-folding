@@ -52,8 +52,10 @@ knot type, and the sequence-order and knot-complexity results are still negative
 - The protocol said that no test structure had been downloaded. 40 had been. The correction and its
   effect are in the [protocol](PROTEIN_PREDICTIVE_VALIDATION_PROTOCOL.md#changes-after-registration).
 - `analyse.py` stores σ for S2 without its sign. The effect is negative.
-- Two identical contact patterns tie exactly in the Gaussian network, and roundoff decides their order.
-  Single-protein scores can shift by about 10⁻⁴ between machines.
+- The free chain is mirror-symmetric, and residues with equal contacts tie in the Gaussian network. The
+  registered code lets roundoff order these ties, so single-protein scores shift between machines, by up
+  to 0.02 for the free chain. With ties ranked as ties, H2 has p = 0.0019 instead of 0.0018 and no decision
+  changes (`results/benchmark/test_ties.json`).
 
 ## Sources
 
@@ -80,7 +82,7 @@ OPENBLAS_NUM_THREADS=1 python scripts/benchmark/analyse.py test
 ```
 
 ```bash
-python scripts/benchmark/posthoc.py && python scripts/benchmark/make_figures.py
+python scripts/benchmark/posthoc.py && python scripts/benchmark/tie_check.py && python scripts/benchmark/make_figures.py
 ```
 
 The analysis takes about four minutes on four cores. To rebuild the data from the archive, see the
