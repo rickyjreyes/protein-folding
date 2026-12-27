@@ -56,6 +56,9 @@ knot type, and the sequence-order and knot-complexity results are still negative
   registered code lets roundoff order these ties, so single-protein scores shift between machines, by up
   to 0.02 for the free chain. With ties ranked as ties, H2 has p = 0.0019 instead of 0.0018 and no decision
   changes (`results/benchmark/test_ties.json`).
+- The frozen `free_chain` uses a pseudo-inverse cut-off that newer NumPy can miss, which spoils its
+  profile. The registered run used the versions in `requirements-lock.txt`, and its scores agree with the
+  exact formula. Run the registered analysis with the lock file only.
 
 ## Sources
 

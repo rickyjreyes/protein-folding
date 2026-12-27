@@ -3,7 +3,9 @@
 
 The free chain is mirror-symmetric and the contact networks give equal values to residues with
 equal contacts. In floating point such ties are split by roundoff, which differs between machines.
-Rounding to 9 significant digits restores them. Writes results/benchmark/test_ties.json.
+Rounding to 9 significant digits restores them. The frozen free_chain also relies on a
+pseudo-inverse cut-off that some newer NumPy versions miss, so its exact form is used here:
+the variance of a free chain is a parabola about its centre, plus a constant. Writes results/benchmark/test_ties.json.
 """
 import json
 
@@ -16,9 +18,14 @@ def tied(v):
     return np.round(v / np.abs(v).max(), 9)
 
 
+def exact_free_chain(n):
+    return (np.arange(n) - (n - 1) / 2)[1:-1] ** 2 / n
+
+
 def one(rec):
     b = rec[2][1:-1]
-    return {k: A.rho(tied(v), b) for k, v in A.profiles(rec).items()}
+    p = A.profiles(rec) | {"free_chain": exact_free_chain(len(rec[1]))}
+    return {k: A.rho(tied(v), b) for k, v in p.items()}
 
 
 if __name__ == "__main__":

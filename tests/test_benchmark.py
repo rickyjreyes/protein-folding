@@ -69,6 +69,14 @@ class Derivation(unittest.TestCase):
         self.assertAlmostEqual(mid * 2 * np.sqrt(v), 1.0, delta=0.02)
 
 
+    def test_exact_free_chain_matches_the_eigenvector_sum(self):
+        n = 50
+        j, i = np.meshgrid(np.arange(1, n), np.arange(n))
+        g = (2 / n * np.cos(np.pi * j * (i + 0.5) / n) ** 2 / (2 - 2 * np.cos(np.pi * j / n))).sum(1)[1:-1]
+        d = g - tie_check.exact_free_chain(n)
+        np.testing.assert_allclose(d, d[0], atol=1e-9)
+
+
 class Registration(unittest.TestCase):
     def test_frozen_files_are_unchanged(self):
         text = (ROOT / "PROTEIN_PREDICTIVE_VALIDATION_PROTOCOL.md").read_text()
