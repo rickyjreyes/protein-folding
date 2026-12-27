@@ -11,6 +11,7 @@ authors:
     family-names: Reyes
     orcid: "https://orcid.org/0009-0005-5975-8718"
 version: 0.1.0
+license-url: "https://github.com/rickyjreyes/protein-folding/blob/main/LICENSE"
 repository-code: "https://github.com/rickyjreyes/protein-folding"
 keywords:
   - protein backbone geometry

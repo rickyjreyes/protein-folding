@@ -1,6 +1,7 @@
 name: Protein geometry Lean verification
 
-# Manual only. The same checks run on GitHub-hosted machines in ci.yml.
+# Manual only, on GitHub-hosted machines. ci.yml runs the same Lean check on every pull request;
+# this workflow adds the regression tests on Python 3.10.
 on:
   workflow_dispatch:
 
@@ -9,52 +10,26 @@ permissions:
 
 jobs:
   formal:
-    runs-on: [self-hosted, Windows, X64, bld]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib build cache
+        working-directory: lean
+        run: lake exe cache get
       - name: Build full Lean proofs and audit 12 declarations
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
-          if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
-          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
-          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
-          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
-          & $bash -c 'command -v dirname && command -v git'
-          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
-          & py -3.10 --version
-          if ($LASTEXITCODE -ne 0) { throw 'Python 3.10 unavailable for Lean axiom audit' }
-          $env:PATH = "$env:USERPROFILE\.elan\bin;$env:PATH"
-          & $bash -c 'cd lean && lake exe cache get'
-          if ($LASTEXITCODE -ne 0) { Write-Host 'Optional Mathlib cache unavailable; local proof build remains required' }
-          & $bash scripts/verify_local.sh --lean-only
-          if ($LASTEXITCODE -ne 0) { throw 'Full Lean build or axiom audit failed' }
+        run: bash scripts/verify_local.sh --lean-only
   regression:
-    runs-on: [self-hosted, Windows, X64, bld]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install -r requirements.txt
       - name: Run the regression tests on Python 3.10
-        shell: powershell
-        run: |
-          $ErrorActionPreference = 'Stop'
-          $version = '3.10'
-          $bash = Join-Path $env:ProgramFiles 'Git\bin\bash.exe'
-          if (-not (Test-Path -LiteralPath $bash)) { throw "Git for Windows Bash missing: $bash" }
-          $gitUsr = Join-Path $env:ProgramFiles 'Git\usr\bin'
-          $gitMingw = Join-Path $env:ProgramFiles 'Git\mingw64\bin'
-          $env:PATH = "$gitUsr;$gitMingw;$env:PATH"
-          & $bash -c 'command -v dirname && command -v git'
-          if ($LASTEXITCODE -ne 0) { throw 'Git Bash POSIX utilities missing from PATH' }
-          $venv = Join-Path $env:RUNNER_TEMP "wct-python-$version-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
-          & py "-$version" -m venv $venv
-          if ($LASTEXITCODE -ne 0) { throw "Failed to create Python $version virtual environment" }
-          $python = Join-Path $venv 'Scripts\python.exe'
-          if (-not (Test-Path -LiteralPath $python)) { throw "No virtualenv Python: $python" }
-          Copy-Item -LiteralPath $python -Destination (Join-Path $venv 'Scripts\python3.exe') -Force
-          & $python --version
-          & $python -m pip install -r requirements.txt
-          if ($LASTEXITCODE -ne 0) { throw "Python $version dependencies failed to install" }
-          $env:PATH = "$(Join-Path $venv 'Scripts');$env:PATH"
-          & $bash scripts/verify_local.sh --python-only
-          if ($LASTEXITCODE -ne 0) { throw "Python $version regression tests failed" }
+        run: bash scripts/verify_local.sh --python-only
