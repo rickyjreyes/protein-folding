@@ -1,0 +1,70 @@
+{
+ "organisms": {
+  "Arabidopsis thaliana": 51,
+  "Bacillus subtilis": 104,
+  "Caenorhabditis elegans": 12,
+  "Danio rerio": 13,
+  "Drosophila melanogaster": 12,
+  "Escherichia coli": 352,
+  "Geobacillus stearothermophilus": 16,
+  "Homo sapiens": 397,
+  "Mus musculus": 102,
+  "Saccharomyces cerevisiae": 87,
+  "Thermus thermophilus": 60
+ },
+ "S6_lowest_gap_given_organism_length_helix_mean_potential": {
+  "n": 1206,
+  "partial_spearman": 0.05568107365998885,
+  "ci95": [
+   -0.001078835933538108,
+   0.11208336096463425
+  ],
+  "p_local": 0.05451892039094646,
+  "sided": "two-sided",
+  "sigma_local": 1.9226905814773023
+ },
+ "lowest_gap_given_organism": {
+  "n": 1206,
+  "partial_spearman": 0.11123389521195436,
+  "ci95": [
+   0.05489477787062494,
+   0.16686699182674267
+  ],
+  "p_local": 0.00011583697873908862,
+  "sided": "two-sided",
+  "sigma_local": 3.854773169761089
+ },
+ "length_given_organism": {
+  "n": 1206,
+  "partial_spearman": -0.15934784336128954,
+  "ci95": [
+   -0.21409920206431818,
+   -0.10359836688219366
+  ],
+  "p_local": 3.0171585323771764e-08,
+  "sided": "two-sided",
+  "sigma_local": -5.540438113155363
+ },
+ "helix_fraction_given_organism": {
+  "n": 1206,
+  "partial_spearman": -0.07862379259118973,
+  "ci95": [
+   -0.1347086683015815,
+   -0.022036759697077017
+  ],
+  "p_local": 0.006519631285492056,
+  "sided": "two-sided",
+  "sigma_local": -2.7204338600512292
+ },
+ "mean_potential_given_organism": {
+  "n": 1206,
+  "partial_spearman": 0.08653379244607487,
+  "ci95": [
+   0.029995680413902492,
+   0.1425199516206627
+  ],
+  "p_local": 0.002743470880613201,
+  "sided": "two-sided",
+  "sigma_local": 2.995108662557158
+ }
+}
