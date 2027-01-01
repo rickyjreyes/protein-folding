@@ -49,7 +49,7 @@ All $w_i$, hence $h$, remain unchanged. The bond angles determine $\kappa_i$ and
 \end{proof}
 The sign assignments are distinct with a fixed oriented initial frame; simultaneous reversal corresponds to a mirror image. If improper motions are identified, that mirror pair is not counted as two distinct unoriented shapes. The proposition does not assert that all reconstructions are self-avoiding, nor that they have physical all-atom realizations.
 \section{Existing recorded controls}
-The repository's \texttt{isospectral\_folds} control reverses one dihedral at a time, reconstructs the chain, and compares all mode gaps to the reference. It retains reconstructions whose minimum Euclidean distance between C$\alpha$ pairs separated by at least three residue indices exceeds $3.5$\,\AA. The distance-matrix RMS difference quantifies geometric deviation without alignment.
+The repository's \texttt{isospectral\_folds} control reverses one dihedral at a time, reconstructs the chain, and compares the two lowest mode gaps to the reference. It retains reconstructions whose minimum Euclidean distance between C$\alpha$ pairs separated by at least three residue indices exceeds $3.5$\,\AA. The distance-matrix RMS difference quantifies geometric deviation without alignment.
 \begin{table}[ht]
 \centering
 \small
@@ -62,7 +62,7 @@ PDB ID & Single flips & Retained & Max. relative gap error & Median RMSD (\AA)\\
 1J85 & 153 & 31 & $8.88\times10^{-16}$ & 7.179\\
 \bottomrule
 \end{tabular}
-\caption{Existing recorded values from \texttt{results/controls.json}, key \texttt{isospectral\_folds}; rounded for presentation. No new experiment was run for this manuscript.}
+\caption{Existing recorded values from \texttt{results/controls.json}, key \texttt{isospectral\_folds}; rounded for presentation. The maximum relative gap error is over all single flips. No new experiment was run for this manuscript.}
 \label{tab:controls}
 \end{table}
 

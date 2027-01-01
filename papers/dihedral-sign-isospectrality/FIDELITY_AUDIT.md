@@ -129,3 +129,7 @@ The manuscript says correctly that these declarations do not formalize Propositi
 
 - The preamble defines unused macros from another project (`\SAT`, `\Ptm`, `\NPtm`, `\ord`, `\degp`, `\len`, `\ft`). They could be removed.
 - AI provenance: the PR 29 manuscript asks the author to confirm the original model roles. This audit was prepared on 1 January 2027 with Anthropic Claude, used through Claude Code. It compared the manuscript with the source files, JSON record, code and Lean declarations listed above. No file of PR 29 was changed, and no new mathematics, computation or Lean proof was added.
+
+## Consolidation follow-up
+
+The manuscript correction above was applied during consolidation: the control compares the two lowest mode gaps, and the table caption now identifies the maximum as taken over every single flip. The original audit hashes identify the audited snapshot; see the updated README for the revised source and PDF hashes. The exact operator identity and theorem statements are unchanged.

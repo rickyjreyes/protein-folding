@@ -8,5 +8,5 @@ Existing [CI 52098001518](https://github.com/rickyjreyes/protein-folding/actions
 
 Compiled PDF: 3 pages. Both LaTeX passes succeeded, with no overfull boxes or unresolved references on the final pass. Every page rendered and inspected; text and page bounds checked.
 
-- PDF SHA-256: `9cd3e9a0b099b9d2f9105f0330c70ee9b445a0a815c44389098ab6634c224120`
-- LaTeX SHA-256: `3489cbdca502ce092cef1d0e6705df8032f2ac21e0e1b5b2238b6a1718efe1d9`
+- PDF SHA-256: `76b2c016d9eac1b3f17ef75ac278271dcbf48dc549f729cb1acc448275d766c1`
+- LaTeX SHA-256: `a87a7b414e063ff4971befe9afc0624ede81538ad8bf203de25352ff510735ed`
