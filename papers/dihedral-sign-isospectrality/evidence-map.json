@@ -1,0 +1,59 @@
+{
+  "source_commit": "cbf3bebf58fb8be54ac8c0025ae4a41029fab559",
+  "analytic": {
+    "file": "docs/MATHEMATICS.md",
+    "statement": "Proposition 4; sign-reversal invariance of the full discrete operator",
+    "status": "existing analytic proof, not Lean-formalized"
+  },
+  "numerical": {
+    "file": "results/controls.json",
+    "key": "isospectral_folds",
+    "status": "existing recorded controls; no rerun; open-chain modal random closure classification"
+  },
+  "related_formal_declarations": [
+    {
+      "module": "ProteinProofs.DihedralSymmetry",
+      "name": "ProteinProofs.DihedralSymmetry.dihedralXY_orth",
+      "manuscript_label": "Related existing Lean verification",
+      "file": "lean/ProteinProofs/DihedralSymmetry.lean",
+      "source_commit": "cbf3bebf58fb8be54ac8c0025ae4a41029fab559",
+      "start_line": 135,
+      "end_line": 138,
+      "statement": "theorem dihedralXY_orth {n : ℕ} (Q : M3) (hQ : IsOrthogonal Q) (p : Configuration n)\n    (i j k l : Fin n) :\n    dihedralXY (act Q p) i j k l =\n      ((dihedralXY p i j k l).1, Q.det * (dihedralXY p i j k l).2)",
+      "manuscript": "papers/dihedral-sign-isospectrality/main.tex"
+    },
+    {
+      "module": "ProteinProofs.DihedralSymmetry",
+      "name": "ProteinProofs.DihedralSymmetry.dihedralAngle_rotation",
+      "manuscript_label": "Related existing Lean verification",
+      "file": "lean/ProteinProofs/DihedralSymmetry.lean",
+      "source_commit": "cbf3bebf58fb8be54ac8c0025ae4a41029fab559",
+      "start_line": 157,
+      "end_line": 159,
+      "statement": "theorem dihedralAngle_rotation {n : ℕ} (Q : M3) (hQ : IsOrthogonal Q) (hdet : Q.det = 1)\n    (p : Configuration n) (i j k l : Fin n) :\n    dihedralAngle (act Q p) i j k l = dihedralAngle p i j k l",
+      "manuscript": "papers/dihedral-sign-isospectrality/main.tex"
+    },
+    {
+      "module": "ProteinProofs.DihedralSymmetry",
+      "name": "ProteinProofs.DihedralSymmetry.dihedralAngle_reflection",
+      "manuscript_label": "Related existing Lean verification",
+      "file": "lean/ProteinProofs/DihedralSymmetry.lean",
+      "source_commit": "cbf3bebf58fb8be54ac8c0025ae4a41029fab559",
+      "start_line": 169,
+      "end_line": 172,
+      "statement": "theorem dihedralAngle_reflection {n : ℕ} (Q : M3) (hQ : IsOrthogonal Q) (hdet : Q.det = -1)\n    (p : Configuration n) (i j k l : Fin n) :\n    dihedralAngle (act Q p) i j k l =\n      if dihedralAngle p i j k l = π then π else -dihedralAngle p i j k l",
+      "manuscript": "papers/dihedral-sign-isospectrality/main.tex"
+    },
+    {
+      "module": "ProteinProofs.PDBDihedralTransport",
+      "name": "ProteinProofs.PDBDihedralTransport.dihedralXY_translate",
+      "manuscript_label": "Related existing Lean verification",
+      "file": "lean/ProteinProofs/PDBDihedralTransport.lean",
+      "source_commit": "cbf3bebf58fb8be54ac8c0025ae4a41029fab559",
+      "start_line": 44,
+      "end_line": 46,
+      "statement": "theorem dihedralXY_translate {n : ℕ} (p : Configuration n)\n    (t : Point3) (i j k l : Fin n) :\n    dihedralXY (translate p t) i j k l = dihedralXY p i j k l",
+      "manuscript": "papers/dihedral-sign-isospectrality/main.tex"
+    }
+  ]
+}
