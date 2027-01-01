@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SAT}{\mathrm{SAT}_{\rm dense}}
+\newcommand{\Ptm}{\mathrm{P}_{\rm TM}}
+\newcommand{\NPtm}{\mathrm{NP}_{\rm TM}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\degp}{\operatorname{deg}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\ft}{\operatorname{ftime}}
+\author{Richard J. Reyes\\Independent Researcher\\\small ORCID: 0009-0005-5975-8718}
+\date{December 31, 2026\\\small Author-review draft; not independently peer-reviewed}
+\title{Dihedral-Sign Isospectrality for a Discrete Curvature--Torsion Backbone Operator}
+\begin{document}
+\setlength{\emergencystretch}{1em}
+\maketitle
+\begin{abstract}
+We present an existing non-identifiability result for the open-chain discrete curvature--torsion operator used in the protein-backbone repository. At fixed edge lengths and bond angles, independent reversals of nondegenerate signed dihedral angles preserve all unsigned torsion magnitudes and the entire operator matrix. Thus an $n$-vertex chain with noncollinear consecutive bonds and no dihedral equal to zero or $\pi$ has $2^{n-3}$ sign assignments with the same operator, interpreted modulo proper rigid motions with a fixed starting frame. Recorded experiments on three C$\alpha$ backbones demonstrate the corresponding folding ambiguity; for 1J85, 31 single reversals satisfy the recorded C$\alpha$ distance filter and six are classified as unknotted by the open-chain random-closure heuristic. Separately, existing Lean 4 proofs establish orthogonal symmetry and branch-cut behavior for the historical pseudo-dihedral proxy. The matrix-isospectrality proposition is an analytic result, not a Lean-certified theorem about the spectrum or isotopy of closed curves.
+\end{abstract}
+\section{Discrete operator}
+Let $x_1,\ldots,x_n\in\R^3$ be an ordered open polygonal chain ($n\ge4$), with nonzero edges $e_i=x_{i+1}-x_i$, lengths $w_i=|e_i|$ and unit tangents $t_i=e_i/w_i$. Assume adjacent tangents are noncollinear when a binormal is needed. Set $h=(\sum_i w_i)/(n-1)$, and let the normalized binormal $b_i$ be in the direction of $t_i\times t_{i+1}$.
+ 
+The discrete curvature at an interior vertex is the unsigned turning angle divided by the average of its adjacent edge lengths. On an interior edge the unsigned torsion is the angle between adjacent binormals divided by that edge length. Site torsion is the mean of adjacent edge torsions; at the endpoint sites it copies the only adjacent value. These are the definitions in \texttt{wct\_protein/backbone.py} and the repository mathematics documentation.
+ 
+With $n-2$ interior sites, let $K_h$ be the Neumann tridiagonal difference matrix: neighboring entries are $-h^{-2}$, and diagonal entries are $2h^{-2}$ at interior sites and $h^{-2}$ at the two end sites. For the specified equal-frame average,
+\[
+H=K_h+\operatorname{diag}(V_i),\qquad
+ V_i=\tfrac23(\kappa_i^2+\tau_i^2).
+\]
+The factor $2/3$ and repulsive potential are the model's geometry prescription, not a universal protein energy law. The non-identifiability below follows from the unsigned angles and does not require a biological interpretation of the eigenvalues.
+\section{Exact sign ambiguity}
+Index the $n-3$ signed dihedrals by $i$, choosing a consistent orientation of the local frame. The angle between the two adjacent normalized binormals is the magnitude of the corresponding dihedral taken in $[-\pi,\pi]$. Edge lengths, bond angles and signed dihedrals specify the successive vertices relative to the initial three noncollinear vertices.
+\begin{proposition}\label{prop:exact}
+Assume all consecutive bond angles are nondegenerate and all signed dihedrals have magnitude strictly between $0$ and $\pi$. Independently replace each dihedral $\varphi_i$ by $\varepsilon_i\varphi_i$, $\varepsilon_i\in\{-1,1\}$, leaving the lengths and bond angles fixed. Every choice gives the same matrix $H$ and therefore the same eigenvalues, multiplicities and mode gaps (where defined). There are $2^{n-3}$ such sign assignments relative to the fixed oriented initial frame.
+\end{proposition}
+\begin{proof}
+Fix the initial noncollinear triple. At every extension step the given bond angle and edge length fix the longitudinal and transverse magnitudes of the next edge. The prescribed signed dihedral fixes the azimuth of its transverse component in the preceding local frame. This is the recursive reconstruction used by \texttt{flip\_torsion\_signs}. Because the angle is nondegenerate, changing its sign changes the corresponding internal coordinate, while all other prescribed internal coordinates and lengths remain fixed.
+
+All $w_i$, hence $h$, remain unchanged. The bond angles determine $\kappa_i$ and the unsigned binormal angles determine every edge and site $\tau_i$. Reversing a dihedral preserves its magnitude, so all $\kappa_i,\tau_i$ are unchanged. Thus both $K_h$ and $V$ are unchanged entry by entry. This is exact matrix equality, stronger than equality of a particular spectral statistic.
+\end{proof}
+The sign assignments are distinct with a fixed oriented initial frame; simultaneous reversal corresponds to a mirror image. If improper motions are identified, that mirror pair is not counted as two distinct unoriented shapes. The proposition does not assert that all reconstructions are self-avoiding, nor that they have physical all-atom realizations.
+\section{Existing recorded controls}
+The repository's \texttt{isospectral\_folds} control reverses one dihedral at a time, reconstructs the chain, and compares the two lowest mode gaps to the reference. It retains reconstructions whose minimum Euclidean distance between C$\alpha$ pairs separated by at least three residue indices exceeds $3.5$\,\AA. The distance-matrix RMS difference quantifies geometric deviation without alignment.
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+PDB ID & Single flips & Retained & Max. relative gap error & Median RMSD (\AA)\\
+\midrule
+1CRN & 43 & 19 & $4.44\times10^{-16}$ & 2.698\\
+1UBQ & 73 & 32 & $1.11\times10^{-15}$ & 2.336\\
+1J85 & 153 & 31 & $8.88\times10^{-16}$ & 7.179\\
+\bottomrule
+\end{tabular}
+\caption{Existing recorded values from \texttt{results/controls.json}, key \texttt{isospectral\_folds}; rounded for presentation. The maximum relative gap error is over all single flips. No new experiment was run for this manuscript.}
+\label{tab:controls}
+\end{table}
+
+For 1J85 the original modal class is $3_1$; of the 31 retained reconstructions, the recorded modal classes are 25 of type $3_1$ and six of type $0_1$. The recorded control uses eight random closures, with seed zero. Closed polygons are simplified and Alexander-polynomial values evaluated at two points. For an open chain this is a closure-dependent diagnostic, not an intrinsic isotopy invariant; the two evaluations are not a complete knot invariant. The C$\alpha$ filter is not a certificate of embedded polygonal isotopy or all-atom feasibility. Consequently the result is an exact non-injectivity theorem for the discrete backbone operator, with numerical examples of different closure classifications, rather than a certified pair of closed smooth isospectral knots or a counterexample to the Schiffer problem.
+\section{Related existing Lean verification}
+The repository formally checks a distinct historical regularized pseudo-dihedral computation. For its four-point angle proxy write $(X,Y)$ for the dot/cross-product inputs to the modeled \texttt{atan2}. If $Q$ is orthogonal, application of $Q$ to all four points maps
+\[
+(X,Y)\longmapsto (X,\det(Q)Y).
+\]
+The norm regularizer is invariant under $Q$. The corresponding angle is unchanged for $\det Q=1$, and negated for $\det Q=-1$ except at the $\pi$ branch cut, where the representative remains $\pi$. These are the statements of \texttt{dihedralXY\_orth}, \texttt{dihedralAngle\_rotation}, and \texttt{dihedralAngle\_reflection} in \texttt{ProteinProofs.DihedralSymmetry}. The proof uses orthogonal preservation of dot products and the orientation factor for cross products, then applies the formalized complex argument identity. Translation invariance is proved separately by \texttt{dihedralXY\_translate} (module \texttt{PDBDihedralTransport}).
+ 
+The exact proposition in Section~2 is already documented in \texttt{docs/MATHEMATICS.md}, Proposition 4. The Lean declarations above are not a formal proof of that proposition, of independent sign-reconstruction existence, of equal eigenvalues, or of any knot classification. The distinction is explicit in the source's formal-proof section. The companion evidence map links these separate claim types to the exact public source.
+\section{Provenance and scope}
+Public source commit: \texttt{cbf3bebf58fb8be54ac8c0025ae4a41029fab559}. The analytic proof is a restatement of the existing mathematics documentation, with existing recorded controls only. No source theorem, software, or numerical result was changed. The result pertains to the open, finite C$\alpha$ operator and does not establish folding prediction, protein dynamics, or a universal statement about inverse spectral geometry.
+ 
+\paragraph{AI provenance.} Repository documentation attributes the operator and original research scripts to Richard J. Reyes and AI assistance for the supporting package and controls to Claude Code. Commit \texttt{349320642224} credits Claude Opus 5.6 as co-author of the public-release package and documentation. OpenAI ChatGPT assisted in preparing this standalone exposition. Exact original model roles should be confirmed by the author before archive submission. No independent peer review is claimed.
+\begin{thebibliography}{9}
+\bibitem{repo} R. J. Reyes, \emph{Protein backbone geometry in Wave Confinement Theory}, repository and reproducibility documentation. \url{https://github.com/rickyjreyes/protein-folding}.
+\bibitem{wct} R. J. Reyes, \emph{Wave Confinement Theory: Spectral Scale Invariance from Elementary Particles to the Cosmos}, preprint, 2026. \href{https://doi.org/10.5281/zenodo.25682647}{doi:10.5281/zenodo.25682647}.
+\bibitem{alexander} J. W. Alexander, Topological invariants of knots and links, \emph{Trans. Amer. Math. Soc.} 30 (1928), 275--306. \href{https://doi.org/10.1090/S0002-9947-1928-1501429-1}{doi:10.1090/S0002-9947-1928-1501429-1}.
+\bibitem{koniaris} K. Koniaris and M. Muthukumar, Knottedness in ring polymers, \emph{Phys. Rev. Lett.} 66 (1991), 2211. \href{https://doi.org/10.1103/PhysRevLett.66.2211}{doi:10.1103/PhysRevLett.66.2211}.
+\end{thebibliography}
+\end{document}
